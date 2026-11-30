@@ -15,16 +15,18 @@ nav{display:flex;gap:24px}
 a{color:inherit;text-underline-offset:4px}
 nav a{text-decoration:none}
 a:hover{text-decoration:underline}
-.tags{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:24px}
-.tags button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.tags button[aria-pressed="true"],.tags button:hover{text-decoration:underline;text-underline-offset:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.tags button{cursor:pointer}
+.tags button[aria-pressed="true"]{background:#111;color:#fff}
+.tags button:hover:not([aria-pressed="true"]){background:#eee}
 [hidden]{display:none!important}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}
 .preview{display:flex;aspect-ratio:16/9;align-items:center;justify-content:center;background:#f2f2f2;overflow:hidden}
 .preview svg,.preview img{display:block;width:100%;height:100%;object-fit:cover}
 h1,h2,p{font-size:inherit;font-weight:400;margin:0}
 article h2{margin-top:0}
-.metadata{margin-top:16px;color:#666}
+.metadata{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
+.pill,.tags button{font:400 12px/1.2 "Nekst Mono",monospace;text-transform:uppercase;border:1px solid #111;border-radius:999px;padding:5px 10px;color:#111;background:transparent}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .slides::-webkit-scrollbar{display:none}
 .slides>.preview{flex:0 0 100%;min-width:0;scroll-snap-align:start}
@@ -51,47 +53,44 @@ article p{margin:4px 0 12px;color:#666}
 <section class="projects" id="projects" aria-label="Projects">
 <article data-platform="Glyphs" data-type="Plugin">
 <div class="teaser" aria-label="Project teaser">
-<div class="slides"><a class="preview" href="https://github.com/serebracode/nibb" aria-label="Nibb on GitHub">
+<div class="slides"><div class="preview">
 <svg viewBox="0 60 640 360" role="img" aria-label="Nibb typographic placeholder"><text x="320" y="240" text-anchor="middle" dominant-baseline="central" font-size="80" fill="#111" font-family="Nekst Mono,monospace">Nibb</text></svg>
-</a></div>
+</div></div>
 </div>
-<div class="metadata">Glyphs / Plugin</div>
+<div class="metadata"><span class="pill">Glyphs</span><span class="pill">Plugin</span></div>
 <h2>Nibb for Glyphs</h2>
 <p>A drawing tool for Glyphs.</p>
-<a href="https://github.com/serebracode/nibb">GitHub ↗</a>
 </article>
 <article data-platform="Figma" data-type="Plugin">
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="Firmware Display Simulator placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="206">Firmware</tspan><tspan x="320" y="274">Display Simulator</tspan></text></svg></div></div>
 </div>
-<div class="metadata">Figma / Plugin</div>
+<div class="metadata"><span class="pill">Figma</span><span class="pill">Plugin</span></div>
 <h2>Firmware Display Simulator</h2>
 <p>Figma plugin for simulating hardware displays at physical scale.</p>
 
 </article>
 <article data-platform="Glyphs" data-type="Script">
 <div class="teaser" aria-label="Project teaser">
-<div class="slides"><a class="preview" href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-DemoGeneration-v.1.0.py"><svg viewBox="0 60 640 360" role="img" aria-label="Demo Generation placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="240">Demo</tspan></text></svg></a></div>
+<div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="Demo Generation placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="240">Demo</tspan></text></svg></div></div>
 </div>
-<div class="metadata">Glyphs / Script</div>
+<div class="metadata"><span class="pill">Glyphs</span><span class="pill">Script</span></div>
 <h2>Demo Generation</h2>
 <p>Glyphs script for generating demo versions of fonts.</p>
-<a href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-DemoGeneration-v.1.0.py">GitHub ↗</a>
 </article>
 <article data-platform="Glyphs" data-type="Script">
 <div class="teaser" aria-label="Project teaser">
-<div class="slides"><a class="preview" href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-ExportSelected-v.1.0.py"><svg viewBox="0 60 640 360" role="img" aria-label="Export Selected Instances placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="206">Export</tspan><tspan x="320" y="274">Selected</tspan></text></svg></a></div>
+<div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="Export Selected Instances placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="206">Export</tspan><tspan x="320" y="274">Selected</tspan></text></svg></div></div>
 </div>
-<div class="metadata">Glyphs / Script</div>
+<div class="metadata"><span class="pill">Glyphs</span><span class="pill">Script</span></div>
 <h2>Export Selected Instances</h2>
 <p>Glyphs script for exporting selected font instances as Glyphs, TTF or OTF files.</p>
-<a href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-ExportSelected-v.1.0.py">GitHub ↗</a>
 </article>
 <article data-platform="macOS|Digitone 2" data-type="Application">
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="DigiTool placeholder"><text x="320" y="240" text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace">DigiTool</text></svg></div></div>
 </div>
-<div class="metadata">macOS, Digitone 2 / Application</div>
+<div class="metadata"><span class="pill">macOS</span><span class="pill">Digitone 2</span><span class="pill">Application</span></div>
 <h2>DigiTool</h2>
 <p>Native macOS utility for designing Elektron Digitone II sounds through perceptual controls.</p>
 
