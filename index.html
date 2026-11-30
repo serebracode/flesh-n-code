@@ -6,6 +6,7 @@
 <title>Flesh-n-Code</title>
 <style>
 @font-face{font-family:"Nekst Mono";src:url("./NekstMono-Regular.woff2") format("woff2"),url("./NekstMono-Regular.woff") format("woff");font-weight:400;font-display:swap}
+:root{--red:#E52D26;--blue:#1748C7;--yellow:#F9D51C;--black:#111;--white:#fff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;padding:24px;color:#111;background:#fff;font:400 24px/1.45 "Nekst Mono",monospace}
@@ -17,17 +18,32 @@ nav a{text-decoration:none}
 a:hover{text-decoration:underline}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
 .tags button{cursor:pointer}
-.tags button[aria-pressed="true"]{background:#111;color:#fff}
-.tags button:hover:not([aria-pressed="true"]){background:#eee}
+.tags button[aria-pressed="true"]{background:var(--ink,#111);color:var(--active-text,#fff);border-color:var(--ink,#111)}
+.tags button:hover:not([aria-pressed="true"]){background:var(--tint,#eee)}
+.tags button:focus-visible{outline:2px solid #111;outline-offset:3px}
+.platform{--ink:var(--blue);--tint:#e7edff}
+.software{--ink:var(--red);--tint:#ffe8e5}
+.pill.platform,.pill.software,.tags button.platform,.tags button.software{border-color:var(--ink);color:var(--ink)}
+.tags button[aria-pressed="true"].platform,.tags button[aria-pressed="true"].software{color:#fff}
+.filter-group{display:flex;flex-wrap:wrap;gap:6px}
+.filter-group+.filter-group{margin-left:12px}
+@media(max-width:700px){.filter-group+.filter-group{margin-left:0}}
 [hidden]{display:none!important}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}
-.preview{display:flex;aspect-ratio:16/9;align-items:center;justify-content:center;background:#f2f2f2;overflow:hidden}
+.preview{display:flex;aspect-ratio:16/9;align-items:center;justify-content:center;background:var(--teaser-bg,var(--yellow));overflow:hidden}
+.preview svg text{fill:var(--teaser-fg,#111)}
+article:nth-child(3n+1){--teaser-bg:var(--yellow);--teaser-fg:#111}
+article:nth-child(3n+2){--teaser-bg:var(--blue);--teaser-fg:#fff}
+article:nth-child(3n){--teaser-bg:var(--red);--teaser-fg:#fff}
 .preview svg,.preview img{display:block;width:100%;height:100%;object-fit:cover}
 h1,h2,p{font-size:inherit;font-weight:400;margin:0}
 article h2{margin-top:0}
 .metadata{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
 .pill,.tags button{font:400 12px/1.2 "Nekst Mono",monospace;text-transform:uppercase;border:1px solid #111;border-radius:999px;padding:5px 10px;color:#111;background:transparent}
-.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pill.platform{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pill.software{background:var(--red);color:#fff;border-color:var(--red)}
+.tags button[aria-pressed="true"]{background:var(--ink,#111);color:#fff;border-color:var(--ink,#111)}
+.slides{border-radius:24px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .slides::-webkit-scrollbar{display:none}
 .slides>.preview{flex:0 0 100%;min-width:0;scroll-snap-align:start}
 .carousel-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:8px}
@@ -44,11 +60,18 @@ article p{margin:4px 0 12px;color:#666}
 <header><a class="brand" href="./">Flesh-n-Code</a><nav aria-label="Main"><a href="#projects">Projects</a><a href="#info">Info</a></nav></header>
 <main>
 <div class="tags" id="tags" aria-label="Filter projects">
+<div class="filter-group" aria-label="Platform">
 <button type="button" data-filter="all" aria-pressed="true">All</button>
-<button type="button" data-filter="Glyphs" aria-pressed="false">Glyphs</button>
-<button type="button" data-filter="Figma" aria-pressed="false">Figma</button>
-<button type="button" data-filter="Digitone 2" aria-pressed="false">Digitone 2</button>
-<button type="button" data-filter="macOS" aria-pressed="false">macOS</button>
+<button type="button" class="platform" data-filter="Glyphs" data-group="platform" aria-pressed="false">Glyphs</button>
+<button type="button" class="platform" data-filter="Figma" data-group="platform" aria-pressed="false">Figma</button>
+<button type="button" class="platform" data-filter="Digitone 2" data-group="platform" aria-pressed="false">Digitone 2</button>
+<button type="button" class="platform" data-filter="macOS" data-group="platform" aria-pressed="false">macOS</button>
+</div>
+<div class="filter-group" aria-label="Software type">
+<button type="button" class="software" data-filter="Plugin" data-group="type" aria-pressed="false">Plugin</button>
+<button type="button" class="software" data-filter="Script" data-group="type" aria-pressed="false">Script</button>
+<button type="button" class="software" data-filter="Application" data-group="type" aria-pressed="false">Application</button>
+</div>
 </div>
 <section class="projects" id="projects" aria-label="Projects">
 <article data-platform="Glyphs" data-type="Plugin">
@@ -57,7 +80,7 @@ article p{margin:4px 0 12px;color:#666}
 <svg viewBox="0 60 640 360" role="img" aria-label="Nibb typographic placeholder"><text x="320" y="240" text-anchor="middle" dominant-baseline="central" font-size="80" fill="#111" font-family="Nekst Mono,monospace">Nibb</text></svg>
 </div></div>
 </div>
-<div class="metadata"><span class="pill">Glyphs</span><span class="pill">Plugin</span></div>
+<div class="metadata"><span class="pill platform">Glyphs</span><span class="pill software">Plugin</span></div>
 <h2>Nibb for Glyphs</h2>
 <p>A drawing tool for Glyphs.</p>
 </article>
@@ -65,7 +88,7 @@ article p{margin:4px 0 12px;color:#666}
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="Firmware Display Simulator placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="206">Firmware</tspan><tspan x="320" y="274">Display Simulator</tspan></text></svg></div></div>
 </div>
-<div class="metadata"><span class="pill">Figma</span><span class="pill">Plugin</span></div>
+<div class="metadata"><span class="pill platform">Figma</span><span class="pill software">Plugin</span></div>
 <h2>Firmware Display Simulator</h2>
 <p>Figma plugin for simulating hardware displays at physical scale.</p>
 
@@ -74,7 +97,7 @@ article p{margin:4px 0 12px;color:#666}
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="Demo Generation placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="240">Demo</tspan></text></svg></div></div>
 </div>
-<div class="metadata"><span class="pill">Glyphs</span><span class="pill">Script</span></div>
+<div class="metadata"><span class="pill platform">Glyphs</span><span class="pill software">Script</span></div>
 <h2>Demo Generation</h2>
 <p>Glyphs script for generating demo versions of fonts.</p>
 </article>
@@ -82,7 +105,7 @@ article p{margin:4px 0 12px;color:#666}
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="Export Selected Instances placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="206">Export</tspan><tspan x="320" y="274">Selected</tspan></text></svg></div></div>
 </div>
-<div class="metadata"><span class="pill">Glyphs</span><span class="pill">Script</span></div>
+<div class="metadata"><span class="pill platform">Glyphs</span><span class="pill software">Script</span></div>
 <h2>Export Selected Instances</h2>
 <p>Glyphs script for exporting selected font instances as Glyphs, TTF or OTF files.</p>
 </article>
@@ -90,7 +113,7 @@ article p{margin:4px 0 12px;color:#666}
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="DigiTool placeholder"><text x="320" y="240" text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace">DigiTool</text></svg></div></div>
 </div>
-<div class="metadata"><span class="pill">macOS</span><span class="pill">Digitone 2</span><span class="pill">Application</span></div>
+<div class="metadata"><span class="pill platform">macOS</span><span class="pill platform">Digitone 2</span><span class="pill software">Application</span></div>
 <h2>DigiTool</h2>
 <p>Native macOS utility for designing Elektron Digitone II sounds through perceptual controls.</p>
 
@@ -104,7 +127,7 @@ window.addEventListener("hashchange",showPage);showPage();
 const filters=document.querySelectorAll("[data-filter]");
 filters.forEach(button=>button.addEventListener("click",()=>{
   filters.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
-  document.querySelectorAll("#projects article").forEach(card=>{card.hidden=button.dataset.filter!=="all"&&!card.dataset.platform.split("|").includes(button.dataset.filter);});
+  document.querySelectorAll("#projects article").forEach(card=>{card.hidden=button.dataset.filter!=="all"&&!(button.dataset.group==="type"?card.dataset.type===button.dataset.filter:card.dataset.platform.split("|").includes(button.dataset.filter));});
 }));
 document.querySelectorAll(".teaser").forEach(teaser=>{
   const track=teaser.querySelector(".slides");
