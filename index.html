@@ -6,7 +6,7 @@
 <title>f l e s h n c o d e</title>
 <style>
 @font-face{font-family:"Nekst Mono";src:url("./NekstMono-Regular.woff2") format("woff2"),url("./NekstMono-Regular.woff") format("woff");font-weight:400;font-display:swap}
-:root{--red:#E52D26;--blue:#1748C7;--yellow:#F9D51C;--black:#111;--white:#fff;--unit:6px;--s1:calc(var(--unit)*1);--s2:calc(var(--unit)*2);--s3:calc(var(--unit)*3);--s4:calc(var(--unit)*4);--s5:calc(var(--unit)*5);--s6:calc(var(--unit)*6);--s8:calc(var(--unit)*8);--s12:calc(var(--unit)*12);--text-small:12px;--line-small:var(--s4);--text-detail:18px;--line-detail:var(--s4);--text-main:24px;--line-main:var(--s4);--baseline:var(--s4);--line-description:calc(var(--baseline)*4/3);--radius:calc(var(--s5)/2)}
+:root{--red:#E52D26;--blue:#1748C7;--yellow:#F9D51C;--black:#111;--white:#fff;--unit:6px;--s1:calc(var(--unit)*1);--s2:calc(var(--unit)*2);--s3:calc(var(--unit)*3);--s4:calc(var(--unit)*4);--s5:calc(var(--unit)*5);--s6:calc(var(--unit)*6);--s8:calc(var(--unit)*8);--s12:calc(var(--unit)*12);--text-small:12px;--line-small:var(--s4);--text-detail:18px;--line-detail:var(--s4);--text-main:24px;--line-main:var(--s4);--baseline:var(--s4);--line-description:calc(var(--baseline)*3/2);--radius:calc(var(--s5)/2)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;padding:var(--s4);color:#111;background:#fff;font:400 var(--text-main)/var(--line-main) "Nekst Mono",monospace}
@@ -33,7 +33,7 @@ a:hover{text-decoration:underline}
 .preview{display:flex;aspect-ratio:16/9;align-items:center;justify-content:center;background:#f2f2f2;overflow:hidden}
 .preview svg,.preview img{display:block;width:100%;height:100%;object-fit:cover}
 h1,h2,p{font-size:inherit;font-weight:400;margin:0}
-article h2{margin-top:0}
+article h2{margin-top:0;text-transform:uppercase}
 .metadata{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s3) 0 var(--s2)}
 .pill,.tags button{font:400 var(--text-small)/var(--line-small) "Nekst Mono",monospace;text-transform:uppercase;border:1px solid #111;border-radius:var(--radius);padding:0 var(--s2);height:var(--s5);display:inline-flex;align-items:center;justify-content:center;color:#111;background:transparent}
 .pill.platform{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -78,7 +78,7 @@ article p{margin:var(--s4) 0 0}
 #info p{margin-top:var(--s4)}
 @media(max-width:700px){body{padding:var(--s4)}header{margin-bottom:var(--s8)}nav{gap:var(--s4)}}
 
-/* Description rhythm: three 32px intervals equal four baseline intervals. */
+/* Description rhythm: every third line (two intervals of 36px) returns to the 24px baseline. */
 article > p{font-size:var(--text-main);line-height:var(--line-description);margin:0;padding-top:calc(var(--baseline) - (var(--line-description) - var(--line-main))/2);padding-bottom:var(--description-rounding,0px)}
 .project-details h3{margin:0;text-transform:uppercase}
 .project-link{display:block;width:fit-content;font-size:var(--text-detail);line-height:var(--line-detail);position:relative;top:var(--detail-baseline-offset,0px)}
