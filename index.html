@@ -84,8 +84,10 @@ article > p{font-size:var(--text-detail);line-height:var(--line-description);mar
 .project-details h3{margin:0;text-transform:uppercase}
 .project-link{display:block;width:fit-content;font-size:var(--text-detail);line-height:var(--line-detail);position:relative;top:var(--detail-baseline-offset,0px)}
 /* Nekst Mono: H = 670 units, UPM = 1000. Cap heights 24 and 12 CSS pixels. */
-header{font-size:24px;line-height:var(--baseline)}
-.brand{position:relative;top:var(--header-baseline-offset,0px)}
+header{font-size:var(--text-main);line-height:var(--line-main)}
+.brand{position:relative;top:var(--header-baseline-offset,0px);display:flex;justify-content:space-between;align-items:baseline;width:100%;min-width:0;text-decoration:none}
+.brand:hover,.brand:focus,.brand:active{text-decoration:none}
+.brand span{flex:0 0 auto}
 #info{font-size:var(--text-detail);line-height:var(--line-detail)}
 article h2,article > p{overflow-wrap:anywhere}
 article > p{line-height:var(--line-description)}
@@ -105,7 +107,7 @@ body{padding-left:var(--catalog-side,24px);padding-right:var(--catalog-side,24px
 </style>
 </head>
 <body id="top">
-<header><a class="brand" href="#top">f l e s h n c o d e</a></header>
+<header><a class="brand" href="#top" aria-label="flesh n code"><span aria-hidden="true">f</span><span aria-hidden="true">l</span><span aria-hidden="true">e</span><span aria-hidden="true">s</span><span aria-hidden="true">h</span><span aria-hidden="true">n</span><span aria-hidden="true">c</span><span aria-hidden="true">o</span><span aria-hidden="true">d</span><span aria-hidden="true">e</span></a></header>
 <main>
 <div class="tags" id="tags" aria-label="Filter projects">
 <div class="filter-group" aria-label="Platform">
