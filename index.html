@@ -6,17 +6,17 @@
 <title>Flesh-n-Code</title>
 <style>
 @font-face{font-family:"Nekst Mono";src:url("./NekstMono-Regular.woff2") format("woff2"),url("./NekstMono-Regular.woff") format("woff");font-weight:400;font-display:swap}
-:root{--red:#E52D26;--blue:#1748C7;--yellow:#F9D51C;--black:#111;--white:#fff}
+:root{--red:#E52D26;--blue:#1748C7;--yellow:#F9D51C;--black:#111;--white:#fff;--unit:6px;--s1:calc(var(--unit)*1);--s2:calc(var(--unit)*2);--s3:calc(var(--unit)*3);--s4:calc(var(--unit)*4);--s5:calc(var(--unit)*5);--s6:calc(var(--unit)*6);--s8:calc(var(--unit)*8);--s12:calc(var(--unit)*12);--text-small:12px;--line-small:var(--s3);--text-detail:18px;--line-detail:var(--s4);--text-main:24px;--line-main:var(--s5)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;padding:24px;color:#111;background:#fff;font:400 24px/1.45 "Nekst Mono",monospace}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:48px}
+body{margin:0;padding:var(--s4);color:#111;background:#fff;font:400 var(--text-main)/var(--line-main) "Nekst Mono",monospace}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);margin-bottom:var(--s8)}
 .brand{font-size:inherit;text-decoration:none}
-nav{display:flex;gap:24px}
-a{color:inherit;text-underline-offset:4px}
+nav{display:flex;gap:var(--s4)}
+a{color:inherit;text-underline-offset:var(--s1)}
 nav a{text-decoration:none}
 a:hover{text-decoration:underline}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.tags{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s4)}
 .tags button{cursor:pointer}
 .tags button[aria-pressed="true"]{background:var(--ink,#111);color:var(--active-text,#fff);border-color:var(--ink,#111)}
 .tags button:hover:not([aria-pressed="true"]){background:var(--tint,#eee)}
@@ -25,41 +25,41 @@ a:hover{text-decoration:underline}
 .software{--ink:var(--red);--tint:#ffe8e5}
 .pill.platform,.pill.software,.tags button.platform,.tags button.software{border-color:var(--ink);color:var(--ink)}
 .tags button[aria-pressed="true"].platform,.tags button[aria-pressed="true"].software{color:#fff}
-.filter-group{display:flex;flex-wrap:wrap;gap:6px}
-.filter-group+.filter-group{margin-left:12px}
+.filter-group{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.filter-group+.filter-group{margin-left:var(--s2)}
 @media(max-width:700px){.filter-group+.filter-group{margin-left:0}}
 [hidden]{display:none!important}
-.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s8) var(--s4)}
 .preview{display:flex;aspect-ratio:16/9;align-items:center;justify-content:center;background:#f2f2f2;overflow:hidden}
 .preview svg,.preview img{display:block;width:100%;height:100%;object-fit:cover}
 h1,h2,p{font-size:inherit;font-weight:400;margin:0}
 article h2{margin-top:0}
-.metadata{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
-.pill,.tags button{font:400 12px/1.2 "Nekst Mono",monospace;text-transform:uppercase;border:1px solid #111;border-radius:999px;padding:5px 10px;color:#111;background:transparent}
+.metadata{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s3) 0 var(--s2)}
+.pill,.tags button{font:400 var(--text-small)/var(--line-small) "Nekst Mono",monospace;text-transform:uppercase;border:1px solid #111;border-radius:999px;padding:0 var(--s2);height:var(--s5);display:inline-flex;align-items:center;justify-content:center;color:#111;background:transparent}
 .pill.platform{background:var(--blue);color:#fff;border-color:var(--blue)}
 .pill.software{background:var(--red);color:#fff;border-color:var(--red)}
 .tags button[aria-pressed="true"]{background:var(--ink,#111);color:#fff;border-color:var(--ink,#111)}
-.slides{border-radius:24px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides{border-radius:var(--s4);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .slides::-webkit-scrollbar{display:none}
 .slides>.preview{flex:0 0 100%;min-width:0;scroll-snap-align:start}
-.carousel-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:8px}
+.carousel-controls{display:flex;justify-content:center;align-items:center;gap:var(--s4);margin-top:var(--s2)}
 .carousel-controls button{font:inherit;background:none;border:0;color:inherit;padding:0;cursor:pointer}
-.carousel-controls button:disabled{opacity:.3;cursor:default}
-article p{margin:4px 0 12px;color:#666}
+.carousel-controls button:disabled{visibility:hidden;cursor:default}
+article p{margin:var(--s1) 0 var(--s2);color:inherit}
 #info{max-width:65ch}
 #info[hidden],#projects[hidden]{display:none}
 #info p{margin-top:8px;max-width:65ch}
-@media(max-width:700px){body{padding:16px}header{gap:12px;margin-bottom:32px;flex-wrap:wrap}nav{gap:16px}.projects{grid-template-columns:1fr}}
-.project-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px;font-size:16px;line-height:1.45}
-.project-details h3{font:inherit;margin:0 0 12px;color:#111}
-.project-details ul{list-style:none;padding:0;margin:0;color:#666}
-.project-details li{margin:0 0 6px;overflow-wrap:anywhere}
-@media(max-width:380px){.project-details{gap:10px;font-size:14px}}
+@media(max-width:700px){body{padding:var(--s3)}header{gap:var(--s2);margin-bottom:var(--s6);flex-wrap:wrap}nav{gap:16px}.projects{grid-template-columns:1fr}}
+.project-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:var(--s4);font-size:var(--text-detail);line-height:var(--line-detail)}
+.project-details h3{font:inherit;margin:0 0 var(--s2);color:#111}
+.project-details ul{list-style:none;padding:0;margin:0;color:inherit}
+.project-details li{margin:0 0 var(--s1);overflow-wrap:anywhere}
+@media(max-width:380px){.project-details{gap:var(--s2)}}
 .access{--ink:var(--yellow);--tint:#fff4b8}
 .pill.access{background:var(--yellow);color:#111;border-color:var(--yellow)}
 .tags button.access{border-color:var(--yellow);color:#111}
 .tags button.access[aria-pressed="true"]{background:var(--yellow);color:#111}
-.project-link{display:inline-block;margin-top:24px}
+.project-link{display:inline-block;margin-top:var(--s4)}
 </style>
 </head>
 <body>
