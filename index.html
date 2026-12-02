@@ -19,7 +19,8 @@ a:hover{text-decoration:underline}
 .tags{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s4)}
 .tags button{cursor:pointer}
 .tags button[aria-pressed="true"]{background:var(--ink,#111);color:var(--active-text,#fff);border-color:var(--ink,#111)}
-.tags button:hover:not([aria-pressed="true"]){background:var(--tint,#eee)}
+.tags button:hover:not([aria-pressed="true"]){background:var(--ink,#111);border-color:var(--ink,#111);color:#fff}
+.tags button.access:hover:not([aria-pressed="true"]){background:var(--yellow);border-color:var(--yellow);color:#111}
 .tags button:focus-visible{outline:2px solid #111;outline-offset:3px}
 .platform{--ink:var(--blue);--tint:#e7edff}
 .software{--ink:var(--red);--tint:#ffe8e5}
@@ -104,6 +105,7 @@ body{padding-left:var(--catalog-side,24px);padding-right:var(--catalog-side,24px
 .pill.paid{background:var(--ink);border-color:var(--ink);color:#fff}
 .tags button.paid{border-color:var(--ink);color:var(--ink)}
 .tags button.paid[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tags button.paid:hover:not([aria-pressed="true"]),.tags button.platform:hover:not([aria-pressed="true"]),.tags button.software:hover:not([aria-pressed="true"]){background:var(--ink);border-color:var(--ink);color:#fff}
 </style>
 </head>
 <body id="top">
