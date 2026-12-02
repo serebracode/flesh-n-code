@@ -50,6 +50,11 @@ article p{margin:4px 0 12px;color:#666}
 #info[hidden],#projects[hidden]{display:none}
 #info p{margin-top:8px;max-width:65ch}
 @media(max-width:700px){body{padding:16px}header{gap:12px;margin-bottom:32px;flex-wrap:wrap}nav{gap:16px}.projects{grid-template-columns:1fr}}
+.project-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px;font-size:16px;line-height:1.45}
+.project-details h3{font:inherit;margin:0 0 12px;color:#111}
+.project-details ul{list-style:none;padding:0;margin:0;color:#666}
+.project-details li{margin:0 0 6px;overflow-wrap:anywhere}
+@media(max-width:380px){.project-details{gap:10px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -82,12 +87,15 @@ article p{margin:4px 0 12px;color:#666}
 </article>
 <article data-platform="Figma" data-type="Plugin">
 <div class="teaser" aria-label="Project teaser">
-<div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="Firmware Display Simulator placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="206">Firmware</tspan><tspan x="320" y="274">Display Simulator</tspan></text></svg></div></div>
+<div class="slides"><div class="preview"><img src="./images/firmware-display-01.png" alt="Firmware Display Simulator preview in Figma" width="1600" height="900"></div></div>
 </div>
 <div class="metadata"><span class="pill platform">Figma</span><span class="pill software">Plugin</span></div>
 <h2>Firmware Display Simulator</h2>
-<p>Figma plugin for simulating hardware displays at physical scale.</p>
-
+<p>Preview Figma designs at the native display resolution and approximate physical size of real hardware devices.</p>
+<div class="project-details">
+<section><h3>Features:</h3><ul><li>Live preview of selected Figma layers.</li><li>Device-specific display resolutions.</li><li>Physical-size simulation.</li><li>OLED and LCD rendering simulation.</li><li>Pixel-level inspection.</li><li>Automatic preview updates.</li></ul></section>
+<section><h3>Supported selected models:</h3><ul><li>Akai</li><li>Anbernic</li><li>Elektron</li><li>Korg</li><li>Monome</li><li>M-VAVE</li><li>Roland</li><li>TrimUI</li></ul></section>
+</div>
 </article>
 <article data-platform="Glyphs" data-type="Script">
 <div class="teaser" aria-label="Project teaser">
