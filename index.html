@@ -98,6 +98,10 @@ body{padding-left:var(--catalog-side,24px);padding-right:var(--catalog-side,24px
 .teaser{position:relative;top:var(--teaser-baseline-shift,0px)}
 .slides>.preview{height:var(--catalog-image-height,auto);aspect-ratio:16/9}
 @media(max-width:700px){.projects{grid-template-columns:repeat(var(--catalog-columns,1),minmax(0,1fr))}}
+.paid{--ink:#16823A;--tint:#e5f4e8}
+.pill.paid{background:var(--ink);border-color:var(--ink);color:#fff}
+.tags button.paid{border-color:var(--ink);color:var(--ink)}
+.tags button.paid[aria-pressed="true"]{background:var(--ink);color:#fff}
 </style>
 </head>
 <body id="top">
@@ -119,6 +123,7 @@ body{padding-left:var(--catalog-side,24px);padding-right:var(--catalog-side,24px
 <div class="filter-group" aria-label="Availability">
 <button type="button" class="access" data-filter="Free" data-group="access" aria-pressed="false">Free</button>
 <button type="button" class="access" data-filter="Trial" data-group="access" aria-pressed="false">Trial</button>
+<button type="button" class="paid" data-filter="Paid" data-group="access" aria-pressed="false" aria-label="Paid" title="Paid">$ € ¥</button>
 </div>
 </div>
 <section class="projects" id="projects" aria-label="Projects">
@@ -183,7 +188,7 @@ document.querySelectorAll(".pill,.tags button").forEach(el=>{
 const filters=document.querySelectorAll("[data-filter]");
 filters.forEach(button=>button.addEventListener("click",()=>{
   filters.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
-  document.querySelectorAll("#projects article").forEach(card=>{card.hidden=button.dataset.filter!=="all"&&!(button.dataset.group==="access"?card.dataset.access===button.dataset.filter:button.dataset.group==="type"?card.dataset.type===button.dataset.filter:card.dataset.platform.split("|").includes(button.dataset.filter));});
+  document.querySelectorAll("#projects article").forEach(card=>{card.hidden=button.dataset.filter!=="all"&&!(button.dataset.group==="access"?(card.dataset.access||"").split("|").includes(button.dataset.filter):button.dataset.group==="type"?card.dataset.type===button.dataset.filter:card.dataset.platform.split("|").includes(button.dataset.filter));});
 }));
 document.querySelectorAll(".teaser").forEach(teaser=>{
   const track=teaser.querySelector(".slides");
