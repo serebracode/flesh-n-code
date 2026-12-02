@@ -91,6 +91,13 @@ article h2,article > p{overflow-wrap:anywhere}
 article > p{line-height:var(--line-description)}
 /* Center the visible uppercase glyphs, rather than the font's line box. */
 .pill-label{display:block;position:relative;top:var(--pill-optical-offset,0px);line-height:var(--line-small)}
+/* Responsive 16:9 thumbnails sized in whole 24px baseline intervals. */
+body{padding-left:var(--catalog-side,24px);padding-right:var(--catalog-side,24px)}
+.projects{grid-template-columns:repeat(var(--catalog-columns,2),minmax(0,1fr));column-gap:var(--catalog-gap,24px);align-items:start}
+.projects article{padding-bottom:var(--card-rounding,0px)}
+.teaser{position:relative;top:var(--teaser-baseline-shift,0px)}
+.slides>.preview{height:var(--catalog-image-height,auto);aspect-ratio:16/9}
+@media(max-width:700px){.projects{grid-template-columns:repeat(var(--catalog-columns,1),minmax(0,1fr))}}
 </style>
 </head>
 <body id="top">
@@ -209,6 +216,17 @@ function alignGrid(){
   cancelAnimationFrame(gridFrame);
   gridFrame=requestAnimationFrame(()=>{
     const step=24;
+    const viewport=document.documentElement.clientWidth;
+    const columns=viewport<=700?1:2;
+    const minimumSpace=6;
+    const count=Math.max(1,Math.floor((viewport-(columns+1)*minimumSpace)/(columns*step*16/9)));
+    const imageHeight=count*step;
+    const imageWidth=imageHeight*16/9;
+    const space=Math.max(0,(viewport-columns*imageWidth)/(columns+1));
+    document.body.style.setProperty("--catalog-columns",columns);
+    document.body.style.setProperty("--catalog-image-height",imageHeight+"px");
+    document.body.style.setProperty("--catalog-side",space+"px");
+    document.body.style.setProperty("--catalog-gap",space+"px");
     const styles=getComputedStyle(document.querySelector("article h2"));
     const main=baselineOffset(parseFloat(styles.fontSize),parseFloat(styles.lineHeight)), detail=baselineOffset(parseFloat(getComputedStyle(document.querySelector('.project-details')).fontSize),24);
     document.body.style.setProperty("--baseline-origin",((main%step)+step)%step+"px");
@@ -226,7 +244,7 @@ function alignGrid(){
     const headerStyles=getComputedStyle(document.querySelector("header"));
     const headerBaseline=baselineOffset(parseFloat(headerStyles.fontSize),parseFloat(headerStyles.lineHeight));
     document.body.style.setProperty("--header-baseline-offset",(((main-headerBaseline)%step+step)%step)+"px");
-    const groups=[["#tags","--tags-rounding"],[".teaser","--teaser-rounding"],[".metadata","--metadata-rounding"],["article > p","--description-rounding"]];
+    const groups=[["#tags","--tags-rounding"],[".teaser","--teaser-rounding"],[".metadata","--metadata-rounding"],["article > p","--description-rounding"],[".projects article","--card-rounding"]];
     for(const [selector,property] of groups){
       for(const el of document.querySelectorAll(selector)){
         if(!el.getClientRects().length)continue;
@@ -234,6 +252,16 @@ function alignGrid(){
         const height=el.getBoundingClientRect().height;
         el.style.setProperty(property,(Math.ceil((height-.01)/step)*step-height)+"px");
       }
+    }
+    const origin=((main%step)+step)%step;
+    const bodyTop=document.body.getBoundingClientRect().top;
+    for(const teaser of document.querySelectorAll(".teaser")){
+      if(!teaser.getClientRects().length)continue;
+      teaser.style.setProperty("--teaser-baseline-shift","0px");
+      const y=teaser.querySelector(".slides").getBoundingClientRect().top-bodyTop;
+      const delta=origin-y;
+      const shift=delta-Math.round(delta/step)*step;
+      teaser.style.setProperty("--teaser-baseline-shift",shift+"px");
     }
   });
 }
