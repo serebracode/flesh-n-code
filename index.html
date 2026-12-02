@@ -6,7 +6,7 @@
 <title>f l e s h n c o d e</title>
 <style>
 @font-face{font-family:"Nekst Mono";src:url("./NekstMono-Regular.woff2") format("woff2"),url("./NekstMono-Regular.woff") format("woff");font-weight:400;font-display:swap}
-:root{--red:#E52D26;--blue:#1748C7;--yellow:#F9D51C;--black:#111;--white:#fff;--unit:6px;--s1:calc(var(--unit)*1);--s2:calc(var(--unit)*2);--s3:calc(var(--unit)*3);--s4:calc(var(--unit)*4);--s5:calc(var(--unit)*5);--s6:calc(var(--unit)*6);--s8:calc(var(--unit)*8);--s12:calc(var(--unit)*12);--text-small:17.9104477612px;--line-small:var(--s4);--text-detail:15px;--line-detail:var(--s4);--text-main:35.8208955224px;--line-main:var(--s8);--baseline:var(--s4);--line-description:var(--line-detail);--radius:calc(var(--baseline)/2)}
+:root{--red:#E52D26;--blue:#1748C7;--yellow:#F9D51C;--black:#111;--white:#fff;--unit:6px;--s1:calc(var(--unit)*1);--s2:calc(var(--unit)*2);--s3:calc(var(--unit)*3);--s4:calc(var(--unit)*4);--s5:calc(var(--unit)*5);--s6:calc(var(--unit)*6);--s8:calc(var(--unit)*8);--s12:calc(var(--unit)*12);--text-small:var(--text-detail);--line-small:var(--s4);--text-detail:15px;--line-detail:var(--s4);--text-main:35.8208955224px;--line-main:var(--s8);--baseline:var(--s4);--line-description:var(--line-detail);--radius:calc(var(--baseline)/2)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;padding:var(--s4);color:#111;background:#fff;font:400 var(--text-main)/var(--line-main) "Nekst Mono",monospace}
@@ -89,6 +89,8 @@ header{font-size:24px;line-height:var(--baseline)}
 #info{font-size:var(--text-detail);line-height:var(--line-detail)}
 article h2,article > p{overflow-wrap:anywhere}
 article > p{line-height:var(--line-description)}
+/* Center the visible uppercase glyphs, rather than the font's line box. */
+.pill-label{display:block;position:relative;top:var(--pill-optical-offset,0px);line-height:var(--line-small)}
 </style>
 </head>
 <body id="top">
@@ -165,6 +167,12 @@ article > p{line-height:var(--line-description)}
 <section id="info"><h2>Info</h2><p>Independent projects by Denis Serebryakov.</p></section>
 </main>
 <script>
+document.querySelectorAll(".pill,.tags button").forEach(el=>{
+  const label=document.createElement("span");
+  label.className="pill-label";
+  label.textContent=el.textContent;
+  el.replaceChildren(label);
+});
 const filters=document.querySelectorAll("[data-filter]");
 filters.forEach(button=>button.addEventListener("click",()=>{
   filters.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
@@ -205,6 +213,16 @@ function alignGrid(){
     const main=baselineOffset(parseFloat(styles.fontSize),parseFloat(styles.lineHeight)), detail=baselineOffset(parseFloat(getComputedStyle(document.querySelector('.project-details')).fontSize),24);
     document.body.style.setProperty("--baseline-origin",((main%step)+step)%step+"px");
     document.body.style.setProperty("--detail-baseline-offset",(((main-detail)%step+step)%step)+"px");
+    const pillStyle=getComputedStyle(document.querySelector(".pill-label"));
+    const pillSize=parseFloat(pillStyle.fontSize), pillLine=parseFloat(pillStyle.lineHeight);
+    const ctx=document.createElement("canvas").getContext("2d");
+    if(ctx){
+      ctx.font=pillStyle.fontWeight+" "+pillSize+"px "+pillStyle.fontFamily;
+      const metrics=ctx.measureText("H");
+      const cap=metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent;
+      const center=baselineOffset(pillSize,pillLine)-(metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)/2;
+      if(Number.isFinite(center)&&cap>0)document.body.style.setProperty("--pill-optical-offset",(pillLine/2-center)+"px");
+    }
     const headerStyles=getComputedStyle(document.querySelector("header"));
     const headerBaseline=baselineOffset(parseFloat(headerStyles.fontSize),parseFloat(headerStyles.lineHeight));
     document.body.style.setProperty("--header-baseline-offset",(((main-headerBaseline)%step+step)%step)+"px");
