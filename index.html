@@ -55,6 +55,11 @@ article p{margin:4px 0 12px;color:#666}
 .project-details ul{list-style:none;padding:0;margin:0;color:#666}
 .project-details li{margin:0 0 6px;overflow-wrap:anywhere}
 @media(max-width:380px){.project-details{gap:10px;font-size:14px}}
+.access{--ink:var(--yellow);--tint:#fff4b8}
+.pill.access{background:var(--yellow);color:#111;border-color:var(--yellow)}
+.tags button.access{border-color:var(--yellow);color:#111}
+.tags button.access[aria-pressed="true"]{background:var(--yellow);color:#111}
+.project-link{display:inline-block;margin-top:24px}
 </style>
 </head>
 <body>
@@ -73,6 +78,10 @@ article p{margin:4px 0 12px;color:#666}
 <button type="button" class="software" data-filter="Script" data-group="type" aria-pressed="false">Script</button>
 <button type="button" class="software" data-filter="Application" data-group="type" aria-pressed="false">Application</button>
 </div>
+<div class="filter-group" aria-label="Availability">
+<button type="button" class="access" data-filter="Free" data-group="access" aria-pressed="false">Free</button>
+<button type="button" class="access" data-filter="Trial" data-group="access" aria-pressed="false">Trial</button>
+</div>
 </div>
 <section class="projects" id="projects" aria-label="Projects">
 <article data-platform="Glyphs" data-type="Plugin">
@@ -85,17 +94,18 @@ article p{margin:4px 0 12px;color:#666}
 <h2>Nibb for Glyphs</h2>
 <p>A drawing tool for Glyphs.</p>
 </article>
-<article data-platform="Figma" data-type="Plugin">
+<article data-platform="Figma" data-type="Plugin" data-access="Free">
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><img src="./images/firmware-display-01.png" alt="Firmware Display Simulator preview in Figma" width="1600" height="900"></div></div>
 </div>
-<div class="metadata"><span class="pill platform">Figma</span><span class="pill software">Plugin</span></div>
+<div class="metadata"><span class="pill platform">Figma</span><span class="pill software">Plugin</span><span class="pill access">Free</span></div>
 <h2>Firmware Display Simulator</h2>
 <p>Preview Figma designs at the native display resolution and approximate physical size of real hardware devices.</p>
 <div class="project-details">
 <section><h3>Features:</h3><ul><li>Live preview layers</li><li>Specific display resolutions</li><li>Physical-size simulation</li><li>OLED/LCD simulation</li><li>Pixel-level inspection</li></ul></section>
 <section><h3>Supported selected models:</h3><ul><li>Akai</li><li>Anbernic</li><li>Elektron</li><li>Korg</li><li>Monome</li><li>M-VAVE</li><li>Roland</li><li>TrimUI</li></ul></section>
 </div>
+<a class="project-link" href="https://www.figma.com/community/plugin/1709192336447184099/firmware-display-simulator" target="_blank" rel="noopener noreferrer">Figma Community ↗</a>
 </article>
 <article data-platform="Glyphs" data-type="Script">
 <div class="teaser" aria-label="Project teaser">
@@ -131,7 +141,7 @@ window.addEventListener("hashchange",showPage);showPage();
 const filters=document.querySelectorAll("[data-filter]");
 filters.forEach(button=>button.addEventListener("click",()=>{
   filters.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
-  document.querySelectorAll("#projects article").forEach(card=>{card.hidden=button.dataset.filter!=="all"&&!(button.dataset.group==="type"?card.dataset.type===button.dataset.filter:card.dataset.platform.split("|").includes(button.dataset.filter));});
+  document.querySelectorAll("#projects article").forEach(card=>{card.hidden=button.dataset.filter!=="all"&&!(button.dataset.group==="access"?card.dataset.access===button.dataset.filter:button.dataset.group==="type"?card.dataset.type===button.dataset.filter:card.dataset.platform.split("|").includes(button.dataset.filter));});
 }));
 document.querySelectorAll(".teaser").forEach(teaser=>{
   const track=teaser.querySelector(".slides");
