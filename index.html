@@ -84,14 +84,15 @@ article > p{font-size:var(--text-detail);line-height:var(--line-description);mar
 .project-details h3{margin:0;text-transform:uppercase}
 .project-link{display:block;width:fit-content;font-size:var(--text-detail);line-height:var(--line-detail);position:relative;top:var(--detail-baseline-offset,0px)}
 /* Nekst Mono: H = 670 units, UPM = 1000. Cap heights 24 and 12 CSS pixels. */
-header{font-size:24px;line-height:24px}
+header{font-size:24px;line-height:var(--baseline)}
+.brand{position:relative;top:var(--header-baseline-offset,0px)}
 #info{font-size:var(--text-detail);line-height:var(--line-detail)}
 article h2,article > p{overflow-wrap:anywhere}
 article > p{line-height:var(--line-description)}
 </style>
 </head>
 <body id="top">
-<header><a class="brand" href="#top">f l e s h n c o d e</a><nav aria-label="Main"><a href="#projects">Projects</a><a href="#info">Info</a></nav></header>
+<header><a class="brand" href="#top">f l e s h n c o d e</a></header>
 <main>
 <div class="tags" id="tags" aria-label="Filter projects">
 <div class="filter-group" aria-label="Platform">
@@ -204,6 +205,9 @@ function alignGrid(){
     const main=baselineOffset(parseFloat(styles.fontSize),parseFloat(styles.lineHeight)), detail=baselineOffset(parseFloat(getComputedStyle(document.querySelector('.project-details')).fontSize),24);
     document.body.style.setProperty("--baseline-origin",((main%step)+step)%step+"px");
     document.body.style.setProperty("--detail-baseline-offset",(((main-detail)%step+step)%step)+"px");
+    const headerStyles=getComputedStyle(document.querySelector("header"));
+    const headerBaseline=baselineOffset(parseFloat(headerStyles.fontSize),parseFloat(headerStyles.lineHeight));
+    document.body.style.setProperty("--header-baseline-offset",(((main-headerBaseline)%step+step)%step)+"px");
     const groups=[["#tags","--tags-rounding"],[".teaser","--teaser-rounding"],[".metadata","--metadata-rounding"],["article > p","--description-rounding"]];
     for(const [selector,property] of groups){
       for(const el of document.querySelectorAll(selector)){
