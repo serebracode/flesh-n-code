@@ -86,7 +86,7 @@ article > p{font-size:var(--text-detail);line-height:var(--line-description);mar
 .project-link{display:block;width:fit-content;font-size:var(--text-detail);line-height:var(--line-detail);position:relative;top:var(--detail-baseline-offset,0px)}
 /* Nekst Mono: H = 670 units, UPM = 1000. Cap heights 24 and 12 CSS pixels. */
 header{font-size:var(--text-main);line-height:var(--line-main)}
-.brand{position:relative;top:var(--header-baseline-offset,0px);display:flex;justify-content:space-between;align-items:baseline;width:100%;min-width:0;text-decoration:none}
+.brand{position:relative;top:calc(var(--header-baseline-offset,0px) - var(--baseline));display:flex;justify-content:space-between;align-items:baseline;width:100%;min-width:0;text-decoration:none}
 .brand:hover,.brand:focus,.brand:active{text-decoration:none}
 .brand span{flex:0 0 auto}
 #info{font-size:var(--text-detail);line-height:var(--line-detail)}
@@ -106,6 +106,7 @@ body{padding-left:var(--catalog-side,24px);padding-right:var(--catalog-side,24px
 .tags button.paid{border-color:var(--ink);color:var(--ink)}
 .tags button.paid[aria-pressed="true"]{background:var(--ink);color:#fff}
 .tags button.paid:hover:not([aria-pressed="true"]),.tags button.platform:hover:not([aria-pressed="true"]),.tags button.software:hover:not([aria-pressed="true"]){background:var(--ink);border-color:var(--ink);color:#fff}
+.tags button:disabled{cursor:default;opacity:1}
 </style>
 </head>
 <body id="top">
@@ -190,8 +191,10 @@ document.querySelectorAll(".pill,.tags button").forEach(el=>{
   el.replaceChildren(label);
 });
 const filters=document.querySelectorAll("[data-filter]");
+filters.forEach(item=>{item.disabled=item.getAttribute("aria-pressed")==="true";});
 filters.forEach(button=>button.addEventListener("click",()=>{
-  filters.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+  if(button.getAttribute("aria-pressed")==="true")return;
+  filters.forEach(item=>{const active=item===button;item.setAttribute("aria-pressed",String(active));item.disabled=active;});
   document.querySelectorAll("#projects article").forEach(card=>{card.hidden=button.dataset.filter!=="all"&&!(button.dataset.group==="access"?(card.dataset.access||"").split("|").includes(button.dataset.filter):button.dataset.group==="type"?card.dataset.type===button.dataset.filter:card.dataset.platform.split("|").includes(button.dataset.filter));});
 }));
 document.querySelectorAll(".teaser").forEach(teaser=>{
