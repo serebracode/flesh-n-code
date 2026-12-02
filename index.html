@@ -109,6 +109,9 @@ body{padding-left:var(--catalog-side,24px);padding-right:var(--catalog-side,24px
 .tags button:disabled{cursor:default;opacity:1}
 body.grid-visible::after{content:""}
 .brand{cursor:pointer}
+/* Four equal desktop subcolumns, two on mobile, with one shared gutter. */
+.project-details{column-gap:var(--catalog-gap,24px)}
+body.grid-visible::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:9999;background-image:var(--column-grid,none)}
 </style>
 </head>
 <body id="top">
@@ -254,6 +257,19 @@ function alignGrid(){
     document.body.style.setProperty("--catalog-image-height",imageHeight+"px");
     document.body.style.setProperty("--catalog-side",space+"px");
     document.body.style.setProperty("--catalog-gap",space+"px");
+    const subcolumns=columns*2;
+    const subwidth=(viewport-(subcolumns+1)*space)/subcolumns;
+    const edges=[];
+    for(let i=0;i<subcolumns;i++){
+      const left=space+i*(subwidth+space);
+      edges.push(left,left+subwidth);
+    }
+    const stops=["transparent 0px"];
+    for(const edge of edges){
+      stops.push("transparent "+edge+"px","rgba(229,45,38,.3) "+edge+"px","rgba(229,45,38,.3) "+(edge+1)+"px","transparent "+(edge+1)+"px");
+    }
+    stops.push("transparent 100%");
+    document.body.style.setProperty("--column-grid","linear-gradient(to right,"+stops.join(",")+")");
     const styles=getComputedStyle(document.querySelector("article h2"));
     const main=baselineOffset(parseFloat(styles.fontSize),parseFloat(styles.lineHeight)), detail=baselineOffset(parseFloat(getComputedStyle(document.querySelector('.project-details')).fontSize),24);
     document.body.style.setProperty("--baseline-origin",((main%step)+step)%step+"px");
