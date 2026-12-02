@@ -107,10 +107,12 @@ body{padding-left:var(--catalog-side,24px);padding-right:var(--catalog-side,24px
 .tags button.paid[aria-pressed="true"]{background:var(--ink);color:#fff}
 .tags button.paid:hover:not([aria-pressed="true"]),.tags button.platform:hover:not([aria-pressed="true"]),.tags button.software:hover:not([aria-pressed="true"]){background:var(--ink);border-color:var(--ink);color:#fff}
 .tags button:disabled{cursor:default;opacity:1}
+body.grid-visible::after{content:""}
+.brand{cursor:pointer}
 </style>
 </head>
 <body id="top">
-<header><a class="brand" href="#top">fleshncode</a></header>
+<header><a class="brand" href="#top" role="button" aria-pressed="false" title="Toggle baseline grid">fleshncode</a></header>
 <main>
 <div class="tags" id="tags" aria-label="Filter projects">
 <div class="filter-group" aria-label="Platform">
@@ -188,6 +190,15 @@ body{padding-left:var(--catalog-side,24px);padding-right:var(--catalog-side,24px
 <section id="info"><h2>Info</h2><p>Independent projects by Denis Serebryakov.</p></section>
 </main>
 <script>
+const brand=document.querySelector(".brand");
+function toggleBaselineGrid(event){
+  event.preventDefault();
+  const visible=document.body.classList.toggle("grid-visible");
+  brand.setAttribute("aria-pressed",String(visible));
+}
+brand.addEventListener("click",toggleBaselineGrid);
+brand.addEventListener("keydown",event=>{if(event.key===" ")toggleBaselineGrid(event);});
+
 document.querySelectorAll(".pill,.tags button").forEach(el=>{
   const label=document.createElement("span");
   label.className="pill-label";
