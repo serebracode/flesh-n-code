@@ -154,7 +154,7 @@ main{width:100%;max-width:768px;margin-inline:auto;min-width:0}
 /* Platform identity above each teaser, replacing the visible pill row. */
 .platform-heading{display:flex;align-items:center;gap:12px;height:36px;margin:12px 0 24px;padding-left:3px;padding-right:3px;font:400 var(--text-detail)/24px "Nekst Mono",monospace}
 .platform-icon{display:block;width:36px;height:36px;flex:0 0 36px;object-fit:contain;border-radius:6px;overflow:hidden}
-.platform-heading>span{line-height:24px;position:relative;top:var(--label-optical-offset,0px)}
+.platform-heading>span:not(.platform-icon){line-height:24px;position:relative;top:var(--label-optical-offset,0px)}
 .teaser+.metadata[hidden]+.card-text{margin-top:24px}
 /* Three-part sticky header with an exactly centered wordmark. */
 header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:6px;align-items:start;justify-content:initial}
@@ -552,7 +552,7 @@ function alignGrid(){
     const pillSize=parseFloat(pillStyle.fontSize), pillLine=parseFloat(pillStyle.lineHeight);
     const ctx=document.createElement("canvas").getContext("2d");
     if(ctx){
-      document.querySelectorAll(".platform-heading>span").forEach(label=>{
+      document.querySelectorAll(".platform-heading>span:not(.platform-icon)").forEach(label=>{
         const style=getComputedStyle(label),size=parseFloat(style.fontSize),line=parseFloat(style.lineHeight);
         ctx.font=style.fontWeight+" "+size+"px "+style.fontFamily;
         const ink=ctx.measureText(label.textContent);
