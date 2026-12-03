@@ -81,7 +81,7 @@ article p{margin:var(--s4) 0 0}
 @media(max-width:700px){body{padding:var(--s4)}header{margin-bottom:var(--s8)}nav{gap:var(--s4)}}
 
 /* Descriptions use the secondary typography and the 24px baseline rhythm. */
-article > p{font-size:var(--text-detail);line-height:var(--line-description);margin:0;padding-top:0;padding-bottom:0}
+article .card-text > p{font-size:var(--text-detail);line-height:var(--line-description);margin:0;padding-top:0;padding-bottom:0}
 .project-details h3{margin:0;text-transform:uppercase}
 .project-link{display:block;width:fit-content;font-size:var(--text-detail);line-height:var(--line-detail);position:relative;top:var(--detail-baseline-offset,0px)}
 /* Nekst Mono: H = 670 units, UPM = 1000. Cap heights 24 and 12 CSS pixels. */
@@ -90,8 +90,8 @@ header{font-size:var(--text-detail);line-height:var(--line-detail)}
 .brand:hover,.brand:focus,.brand:active{text-decoration:none}
 
 #info{font-size:var(--text-detail);line-height:var(--line-detail)}
-article h2,article > p{overflow-wrap:anywhere}
-article > p{line-height:var(--line-description)}
+article h2,article .card-text > p{overflow-wrap:anywhere}
+article .card-text > p{line-height:var(--line-description)}
 /* Center the visible uppercase glyphs, rather than the font's line box. */
 .pill-label{display:block;position:relative;top:var(--pill-optical-offset,0px);line-height:var(--line-small)}
 /* Fixed 24px gutters; natural 16:9 teaser proportions. */
@@ -118,6 +118,8 @@ body{background:#242424;color:#fff}
 .project-link,.project-link:hover,.project-link:focus,.project-link:visited{text-decoration:underline;text-underline-offset:3px}
 /* Sticky full-width header; keep the existing wordmark baseline and content offset. */
 header{position:sticky;top:0;z-index:100;background:#242424;margin-top:-24px;margin-inline:-24px;padding:24px 24px 0;height:36px}
+/* Inset the text block without changing the teaser or metadata. */
+.card-text{padding-inline:calc(var(--baseline)/2);min-width:0}
 </style>
 </head>
 <body id="top">
@@ -150,6 +152,7 @@ header{position:sticky;top:0;z-index:100;background:#242424;margin-top:-24px;mar
 </div></div>
 </div>
 <div class="metadata"><span class="pill platform">Glyphs</span><span class="pill software">Plugin</span><span class="pill access">Trial</span><span class="pill paid" aria-label="Paid" title="Paid">$€¥</span></div>
+<div class="card-text">
 <h2>Nibb for Glyphs</h2>
 <p>A calligraphic drawing tool that simulates a broad-edge nib or brush directly in the Glyphs editor, generating editable vector outlines as you draw.</p>
 <div class="project-details">
@@ -157,12 +160,14 @@ header{position:sticky;top:0;z-index:100;background:#242424;margin-top:-24px;mar
 <section><h3>Supported:</h3><ul><li>Glyphs 3</li><li title="Experimental compatibility">Glyphs 4</li></ul></section>
 </div>
 <span class="project-link" aria-disabled="true">Get Nibb Trial</span>
+</div>
 </article>
 <article data-platform="Figma" data-type="Plugin" data-access="Free">
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><img src="./images/firmware-display-01.png" alt="Firmware Display Simulator preview in Figma" width="1600" height="900"></div></div>
 </div>
 <div class="metadata"><span class="pill platform">Figma</span><span class="pill software">Plugin</span><span class="pill access">Free</span></div>
+<div class="card-text">
 <h2>Firmware Display Simulator</h2>
 <p>Preview Figma designs at the native display resolution and approximate physical size of real hardware devices.</p>
 <div class="project-details">
@@ -170,12 +175,14 @@ header{position:sticky;top:0;z-index:100;background:#242424;margin-top:-24px;mar
 <section><h3>Supported selected models:</h3><ul><li>Akai</li><li>Anbernic</li><li>Elektron</li><li>Korg</li><li>Monome</li><li>M-VAVE</li><li>Roland</li><li>TrimUI</li></ul></section>
 </div>
 <a class="project-link" href="https://www.figma.com/community/plugin/1709192336447184099/firmware-display-simulator" target="_blank" rel="noopener noreferrer">Get plugin</a>
+</div>
 </article>
 <article data-platform="macOS|Digitone 2" data-type="Application">
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="DigiTool placeholder"><text x="320" y="240" text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace">DigiTool</text></svg></div></div>
 </div>
 <div class="metadata"><span class="pill platform">macOS</span><span class="pill platform">Digitone 2</span><span class="pill software">Application</span></div>
+<div class="card-text">
 <h2>DigiTool</h2>
 <p>A native macOS utility for developing Elektron Digitone II sounds through perceptual controls, with direct access to hardware parameters and live MIDI preview.</p>
 <div class="project-details">
@@ -183,12 +190,14 @@ header{position:sticky;top:0;z-index:100;background:#242424;margin-top:-24px;mar
 <section><h3>Supported:</h3><ul><li>Elektron Digitone II</li></ul></section>
 </div>
 <span class="project-link" aria-disabled="true">Get DigiTool</span>
+</div>
 </article>
 <article data-platform="Glyphs" data-type="Script">
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="Demo Generation placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="240">Demo</tspan></text></svg></div></div>
 </div>
 <div class="metadata"><span class="pill platform">Glyphs</span><span class="pill software">Script</span></div>
+<div class="card-text">
 <h2>Demo Generation</h2>
 <p>Generate evaluation versions of fonts from a copy of the active Glyphs source, with a reduced character set and optional demo restrictions.</p>
 <div class="project-details">
@@ -196,12 +205,14 @@ header{position:sticky;top:0;z-index:100;background:#242424;margin-top:-24px;mar
 <section><h3>Supported:</h3><ul><li>Glyphs 3+</li><li>Vanilla</li></ul></section>
 </div>
 <a class="project-link" href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-DemoGeneration-v.1.0.py" target="_blank" rel="noopener noreferrer">Get Demo Generation</a>
+</div>
 </article>
 <article data-platform="Glyphs" data-type="Script">
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="Export Selected Instances placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="206">Export</tspan><tspan x="320" y="274">Selected</tspan></text></svg></div></div>
 </div>
 <div class="metadata"><span class="pill platform">Glyphs</span><span class="pill software">Script</span></div>
+<div class="card-text">
 <h2>Export Selected Instances</h2>
 <p>Select and export individual font instances from the active Glyphs document without changing the source font's export selection.</p>
 <div class="project-details">
@@ -209,6 +220,7 @@ header{position:sticky;top:0;z-index:100;background:#242424;margin-top:-24px;mar
 <section><h3>Supported:</h3><ul><li>Glyphs 3+</li><li>Vanilla</li></ul></section>
 </div>
 <a class="project-link" href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-ExportSelected-v.1.0.py" target="_blank" rel="noopener noreferrer">Get Export Selected Instances</a>
+</div>
 </article>
 </section>
 <section id="info"><h2>Info</h2><p>Independent projects by Denis Serebryakov.</p></section>
