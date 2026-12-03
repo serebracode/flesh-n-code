@@ -167,13 +167,13 @@ header>.brand{justify-self:start;white-space:nowrap}
 :root{--radius-button:6px}
 .card-title-row>.project-link{display:flex;align-items:center;justify-content:center;width:fit-content;height:36px;min-height:36px;padding:0 24px;border:1px solid currentColor;border-radius:var(--radius-button);background:transparent;color:inherit;text-transform:uppercase;text-decoration:none;position:relative;top:0;line-height:24px;white-space:nowrap}
 .card-title-row>.project-link>.button-label{position:relative;top:var(--button-optical-offset,0px)}
-.card-title-row>a.project-link:hover,.card-title-row>a.project-link:focus-visible{background:var(--red);color:#242424;border-color:var(--red);text-decoration:none}
+.card-title-row>a.project-link:hover,.card-title-row>a.project-link:focus-visible{background:#fff;color:#000;border-color:#fff;text-decoration:none}
 .card-title-row>a.project-link:focus-visible{outline:1px solid #fff;outline-offset:3px}
 .card-title-row>.project-link[aria-disabled="true"]{cursor:default}
 /* Fixed-width feed; the GET button is centered on the 24px title cap height. */
 .card-title-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start}
 .card-title-row>h2{min-width:0}
-.card-title-row>.project-link{margin:0 -3px 0 0;top:calc((var(--baseline) - 36px)/2);justify-self:end}
+.card-title-row>.project-link{margin:0 -3px 0 0;top:var(--button-grid-offset,-5.5px);justify-self:end}
 @media(max-width:480px){.card-title-row{column-gap:12px}}
 </style>
 </head>
@@ -499,6 +499,17 @@ function alignGrid(){
     const heroBaseline=null; // Compact header replaces the large masthead.
     document.body.style.setProperty("--baseline-origin","0px");
     alignProjectRows(0,step,heroBaseline);
+    // Center the button's border box between the actual adjacent 1px grid strokes.
+    const gridTop=document.body.getBoundingClientRect().top;
+    for(const row of projects.querySelectorAll(".card-title-row")){
+      if(!row.getClientRects().length)continue;
+      const button=row.querySelector(".project-link");
+      const rowY=row.getBoundingClientRect().top-gridTop;
+      const bandTop=Math.round(rowY/step)*step;
+      const targetCenter=bandTop+step/2+0.5;
+      const offset=targetCenter-rowY-button.getBoundingClientRect().height/2;
+      button.style.setProperty("--button-grid-offset",offset+"px");
+    }
     const pillStyle=getComputedStyle(document.querySelector(".pill-label"));
     const pillSize=parseFloat(pillStyle.fontSize), pillLine=parseFloat(pillStyle.lineHeight);
     const ctx=document.createElement("canvas").getContext("2d");
