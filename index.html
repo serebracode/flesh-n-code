@@ -51,7 +51,7 @@ article p{margin:var(--s1) 0 var(--s2);color:inherit}
 #info[hidden],#projects[hidden]{display:none}
 #info p{margin-top:8px;max-width:65ch}
 @media(max-width:700px){body{padding:var(--s3)}header{gap:var(--s2);margin-bottom:var(--s6);flex-wrap:wrap}nav{gap:16px}.projects{grid-template-columns:1fr}}
-.project-details{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:var(--s4);font-size:var(--text-detail);line-height:var(--line-detail)}
+.project-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:var(--s4);font-size:var(--text-detail);line-height:var(--line-detail)}
 .project-details h3{font:inherit;margin:0 0 var(--s2);color:inherit}
 .project-details ul{list-style:none;padding:0;margin:0;color:inherit}
 .project-details li{margin:0 0 var(--s1);overflow-wrap:anywhere}
@@ -107,8 +107,8 @@ body{padding:24px 12px}
 .tags button:disabled{cursor:default;opacity:1}
 body.grid-visible::after{content:""}
 .brand{cursor:pointer}
-/* Details are stacked in one column. */
-.project-details{row-gap:24px;column-gap:0}
+/* Features and Supported share two internal columns. */
+.project-details{row-gap:24px;column-gap:24px}
 body.grid-visible::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:9999;background-image:var(--column-grid,none)}
 /* Neutral filters are inverted on the dark page; category fills are retained. */
 .tags button[data-filter="all"]{color:#fff;border-color:#fff}
