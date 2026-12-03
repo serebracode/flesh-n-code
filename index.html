@@ -155,8 +155,15 @@ article .card-text>p{position:relative;top:var(--detail-baseline-shift,0px);line
 /* Chronological single-column layout. Preserve the former desktop card width. */
 header{justify-content:center}
 main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
-.projects{grid-template-columns:minmax(0,1fr);row-gap:48px}
+.projects{grid-template-columns:minmax(0,1fr);row-gap:calc(var(--baseline)*4)}
 @media(max-width:700px){main{width:100%}}
+/* Compact, independently expandable details; the baseline rhythm stays intact. */
+.details-accordion{font-size:var(--text-detail);line-height:var(--line-detail);min-width:0;position:relative;top:var(--detail-baseline-shift,0px)}
+.details-accordion>summary{display:flex;align-items:baseline;gap:6px;cursor:pointer;list-style:none;line-height:24px;width:fit-content;user-select:none}
+.details-accordion>summary::-webkit-details-marker{display:none}
+.details-accordion>summary::after{content:"+"}
+.details-accordion[open]>summary::after{content:"−"}
+.details-accordion>.project-details{margin-top:24px}
 </style>
 </head>
 <body id="top">
@@ -194,10 +201,13 @@ main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
 <h2>Nibb for Glyphs</h2>
 <p>A calligraphic drawing tool that simulates a broad-edge nib or brush directly in the Glyphs editor, generating editable vector outlines as you draw.</p>
 <span class="project-link" aria-disabled="true">Get Nibb Trial</span>
+<details class="details-accordion">
+<summary>Details</summary>
 <div class="project-details">
 <section><h3>Features:</h3><ul><li>Direct outline drawing</li><li>Oval/rectangular nibs</li><li>Angle/Width/Weight controls</li><li>Foreground/background drawing</li><li>Selective stroke erasing</li></ul></section>
 <section><h3>Supported:</h3><ul><li>Glyphs 3</li><li title="Experimental compatibility">Glyphs 4</li></ul></section>
 </div>
+</details>
 </div>
 </article>
 <article data-platform="Figma" data-type="Plugin" data-access="Free">
@@ -209,10 +219,13 @@ main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
 <h2>Firmware Display Simulator</h2>
 <p>Preview Figma designs at the native display resolution and approximate physical size of real hardware devices.</p>
 <a class="project-link" href="https://www.figma.com/community/plugin/1709192336447184099/firmware-display-simulator" target="_blank" rel="noopener noreferrer">Get plugin</a>
+<details class="details-accordion">
+<summary>Details</summary>
 <div class="project-details">
 <section><h3>Features:</h3><ul><li>Live preview layers</li><li>Specific display resolutions</li><li>Physical-size preview</li><li>OLED/LCD simulation</li><li>Pixel-level inspection</li></ul></section>
 <section><h3>Supported selected models:</h3><ul><li>Akai</li><li>Anbernic</li><li>Elektron</li><li>Korg</li><li>Monome</li><li>M-VAVE</li><li>Roland</li><li>TrimUI</li></ul></section>
 </div>
+</details>
 </div>
 </article>
 <article data-platform="macOS|Digitone 2" data-type="Application">
@@ -224,10 +237,13 @@ main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
 <h2>DigiTool</h2>
 <p>A native macOS utility for developing Elektron Digitone II sounds through perceptual controls, with direct access to hardware parameters and live MIDI preview.</p>
 <span class="project-link" aria-disabled="true">Get DigiTool</span>
+<details class="details-accordion">
+<summary>Details</summary>
 <div class="project-details">
 <section><h3>Features:</h3><ul><li>15 Character controls</li><li>FM Tone/FM Drum/Wavetone/Swarmer</li><li>Editable hardware parameters</li><li>Bidirectional MIDI CC/NRPN</li><li>Eight-slot sound bank</li><li>Undo/Redo and JSON export</li></ul></section>
 <section><h3>Supported:</h3><ul><li>Elektron Digitone II</li></ul></section>
 </div>
+</details>
 </div>
 </article>
 <article data-platform="Glyphs" data-type="Script">
@@ -239,10 +255,13 @@ main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
 <h2>Demo Generation</h2>
 <p>Generate evaluation versions of fonts from a copy of the active Glyphs source, with a reduced character set and optional demo restrictions.</p>
 <a class="project-link" href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-DemoGeneration-v.1.0.py" target="_blank" rel="noopener noreferrer">Get Demo Generation</a>
+<details class="details-accordion">
+<summary>Details</summary>
 <div class="project-details">
 <section><h3>Features:</h3><ul><li>Latin/Cyrillic subset</li><li>Demo family suffix and license</li><li>Optional glyph substitutions</li><li>Custom .notdef mark</li><li>Source generation/TTF export</li></ul></section>
 <section><h3>Supported:</h3><ul><li>Glyphs 3+</li><li>Vanilla</li></ul></section>
 </div>
+</details>
 </div>
 </article>
 <article data-platform="Glyphs" data-type="Script">
@@ -254,10 +273,13 @@ main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
 <h2>Export Selected Instances</h2>
 <p>Select and export individual font instances from the active Glyphs document without changing the source font's export selection.</p>
 <a class="project-link" href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-ExportSelected-v.1.0.py" target="_blank" rel="noopener noreferrer">Get Export Selected Instances</a>
+<details class="details-accordion">
+<summary>Details</summary>
 <div class="project-details">
 <section><h3>Features:</h3><ul><li>Individual/multiple instance selection</li><li>Interpolated source export</li><li>TTF/OTF export</li><li>Remove overlap/Autohint</li><li>Production names</li><li>Destination folder selection</li></ul></section>
 <section><h3>Supported:</h3><ul><li>Glyphs 3+</li><li>Vanilla</li></ul></section>
 </div>
+</details>
 </div>
 </article>
 </section>
@@ -478,6 +500,7 @@ function alignGrid(){
 
   });
 }
+document.querySelectorAll(".details-accordion").forEach(details=>details.addEventListener("toggle",alignGrid));
 window.addEventListener("resize",alignGrid);
 window.addEventListener("hashchange",alignGrid);
 filters.forEach(button=>button.addEventListener("click",alignGrid));
