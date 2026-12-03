@@ -138,17 +138,17 @@ header{height:36px;min-height:36px;margin-top:-24px;margin-bottom:36px;padding:v
 .brand{top:0;line-height:24px}
 .hero-wordmark{margin:0}
 .hero-wordmark svg{width:100%;height:auto;overflow:visible}
-.card-text>h2{line-height:48px;position:relative;top:var(--title-baseline-shift,0px);margin:0}
+.card-title-row>h2{line-height:48px;position:relative;top:var(--title-baseline-shift,0px);margin:0}
 article .card-text>p{position:relative;top:var(--detail-baseline-shift,0px);line-height:24px;margin:0}
-.card-text>.project-details,.card-text>.project-link{position:relative;top:var(--detail-baseline-shift,0px);line-height:24px}
+.card-text>.project-details,.card-title-row>.project-link{position:relative;top:var(--detail-baseline-shift,0px);line-height:24px}
 .project-details h3,.project-details li{line-height:24px}
 .metadata{row-gap:0}
 /* One empty baseline interval before and after each project link. */
-.card-text>.project-link{margin:calc(var(--baseline)*1.5) 0 0}
+
 
 /* Chronological single-column layout. Preserve the former desktop card width. */
 header{justify-content:center}
-main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
+main{width:100%;max-width:768px;margin-inline:auto;min-width:0}
 .projects{grid-template-columns:minmax(0,1fr);row-gap:calc(var(--baseline)*4);column-gap:0}
 @media(max-width:700px){main{width:100%}}
 /* Platform identity above each teaser, replacing the visible pill row. */
@@ -165,11 +165,16 @@ header>.brand{justify-self:start;white-space:nowrap}
 @media(max-width:520px){header{font-size:clamp(10px,3.1vw,15px);column-gap:3px}}
 /* Outlined project actions; independent radius token and baseline-sized hit area. */
 :root{--radius-button:6px}
-.card-text>.project-link{display:flex;align-items:center;justify-content:center;width:fit-content;height:36px;min-height:36px;padding:0 24px;border:1px solid currentColor;border-radius:var(--radius-button);background:transparent;color:inherit;text-transform:uppercase;text-decoration:none;position:relative;top:0;line-height:24px;white-space:nowrap}
-.card-text>.project-link>.button-label{position:relative;top:var(--pill-optical-offset,0px)}
-.card-text>a.project-link:hover,.card-text>a.project-link:focus-visible{background:#fff;color:#242424;border-color:#fff;text-decoration:none}
-.card-text>a.project-link:focus-visible{outline:1px solid #fff;outline-offset:3px}
-.card-text>.project-link[aria-disabled="true"]{cursor:default}
+.card-title-row>.project-link{display:flex;align-items:center;justify-content:center;width:fit-content;height:36px;min-height:36px;padding:0 24px;border:1px solid currentColor;border-radius:var(--radius-button);background:transparent;color:inherit;text-transform:uppercase;text-decoration:none;position:relative;top:0;line-height:24px;white-space:nowrap}
+.card-title-row>.project-link>.button-label{position:relative;top:var(--pill-optical-offset,0px)}
+.card-title-row>a.project-link:hover,.card-title-row>a.project-link:focus-visible{background:#fff;color:#242424;border-color:#fff;text-decoration:none}
+.card-title-row>a.project-link:focus-visible{outline:1px solid #fff;outline-offset:3px}
+.card-title-row>.project-link[aria-disabled="true"]{cursor:default}
+/* Fixed-width feed; the GET button ends on the first title baseline. */
+.card-title-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start}
+.card-title-row>h2{min-width:0}
+.card-title-row>.project-link{margin:0;top:calc(var(--baseline) - 36px);justify-self:end}
+@media(max-width:480px){.card-title-row{column-gap:12px}}
 </style>
 </head>
 <body id="top">
@@ -205,13 +210,16 @@ header>.brand{justify-self:start;white-space:nowrap}
 </div>
 <div class="metadata" hidden><span class="pill platform">Glyphs</span><span class="pill software">Plugin</span><span class="pill access">Trial</span><span class="pill paid" aria-label="Paid" title="Paid">$€¥</span></div>
 <div class="card-text">
+<div class="card-title-row">
 <h2>Nibb for Glyphs</h2>
+<span class="project-link" aria-disabled="true"><span class="button-label">GET</span></span>
+</div>
 <p>A calligraphic drawing tool that simulates a broad-edge nib or brush directly in the Glyphs editor, generating editable vector outlines as you draw.</p>
 <div class="project-details">
 <section><h3>Features:</h3><ul><li>Direct outline drawing</li><li>Oval/rectangular nibs</li><li>Angle/Width/Weight controls</li><li>Foreground/background drawing</li><li>Selective stroke erasing</li></ul></section>
 <section><h3>Supported:</h3><ul><li>Glyphs 3</li><li title="Experimental compatibility">Glyphs 4</li></ul></section>
 </div>
-<span class="project-link" aria-disabled="true"><span class="button-label">GET</span></span>
+
 </div>
 </article>
 <article data-platform="Figma" data-type="Plugin" data-access="Free">
@@ -221,13 +229,16 @@ header>.brand{justify-self:start;white-space:nowrap}
 </div>
 <div class="metadata" hidden><span class="pill platform">Figma</span><span class="pill software">Plugin</span><span class="pill access">Free</span></div>
 <div class="card-text">
+<div class="card-title-row">
 <h2>Firmware Display Simulator</h2>
+<a class="project-link" href="https://www.figma.com/community/plugin/1709192336447184099/firmware-display-simulator" target="_blank" rel="noopener noreferrer"><span class="button-label">GET</span></a>
+</div>
 <p>Preview Figma designs at the native display resolution and approximate physical size of real hardware devices.</p>
 <div class="project-details">
 <section><h3>Features:</h3><ul><li>Live preview layers</li><li>Specific display resolutions</li><li>Physical-size preview</li><li>OLED/LCD simulation</li><li>Pixel-level inspection</li></ul></section>
 <section><h3>Supported selected models:</h3><ul><li>Akai</li><li>Anbernic</li><li>Elektron</li><li>Korg</li><li>Monome</li><li>M-VAVE</li><li>Roland</li><li>TrimUI</li></ul></section>
 </div>
-<a class="project-link" href="https://www.figma.com/community/plugin/1709192336447184099/firmware-display-simulator" target="_blank" rel="noopener noreferrer"><span class="button-label">GET</span></a>
+
 </div>
 </article>
 <article data-platform="macOS|Digitone 2" data-type="Application">
@@ -237,13 +248,16 @@ header>.brand{justify-self:start;white-space:nowrap}
 </div>
 <div class="metadata" hidden><span class="pill platform">macOS</span><span class="pill platform">Digitone 2</span><span class="pill software">Application</span></div>
 <div class="card-text">
+<div class="card-title-row">
 <h2>DigiTool</h2>
+<span class="project-link" aria-disabled="true"><span class="button-label">GET</span></span>
+</div>
 <p>A native macOS utility for developing Elektron Digitone II sounds through perceptual controls, with direct access to hardware parameters and live MIDI preview.</p>
 <div class="project-details">
 <section><h3>Features:</h3><ul><li>15 Character controls</li><li>FM Tone/FM Drum/Wavetone/Swarmer</li><li>Editable hardware parameters</li><li>Bidirectional MIDI CC/NRPN</li><li>Eight-slot sound bank</li><li>Undo/Redo and JSON export</li></ul></section>
 <section><h3>Supported:</h3><ul><li>Elektron Digitone II</li></ul></section>
 </div>
-<span class="project-link" aria-disabled="true"><span class="button-label">GET</span></span>
+
 </div>
 </article>
 <article data-platform="Glyphs" data-type="Script">
@@ -253,13 +267,16 @@ header>.brand{justify-self:start;white-space:nowrap}
 </div>
 <div class="metadata" hidden><span class="pill platform">Glyphs</span><span class="pill software">Script</span></div>
 <div class="card-text">
+<div class="card-title-row">
 <h2>Demo Generation</h2>
+<a class="project-link" href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-DemoGeneration-v.1.0.py" target="_blank" rel="noopener noreferrer"><span class="button-label">GET</span></a>
+</div>
 <p>Generate evaluation versions of fonts from a copy of the active Glyphs source, with a reduced character set and optional demo restrictions.</p>
 <div class="project-details">
 <section><h3>Features:</h3><ul><li>Latin/Cyrillic subset</li><li>Demo family suffix and license</li><li>Optional glyph substitutions</li><li>Custom .notdef mark</li><li>Source generation/TTF export</li></ul></section>
 <section><h3>Supported:</h3><ul><li>Glyphs 3+</li><li>Vanilla</li></ul></section>
 </div>
-<a class="project-link" href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-DemoGeneration-v.1.0.py" target="_blank" rel="noopener noreferrer"><span class="button-label">GET</span></a>
+
 </div>
 </article>
 <article data-platform="Glyphs" data-type="Script">
@@ -269,13 +286,16 @@ header>.brand{justify-self:start;white-space:nowrap}
 </div>
 <div class="metadata" hidden><span class="pill platform">Glyphs</span><span class="pill software">Script</span></div>
 <div class="card-text">
+<div class="card-title-row">
 <h2>Export Selected Instances</h2>
+<a class="project-link" href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-ExportSelected-v.1.0.py" target="_blank" rel="noopener noreferrer"><span class="button-label">GET</span></a>
+</div>
 <p>Select and export individual font instances from the active Glyphs document without changing the source font's export selection.</p>
 <div class="project-details">
 <section><h3>Features:</h3><ul><li>Individual/multiple instance selection</li><li>Interpolated source export</li><li>TTF/OTF export</li><li>Remove overlap/Autohint</li><li>Production names</li><li>Destination folder selection</li></ul></section>
 <section><h3>Supported:</h3><ul><li>Glyphs 3+</li><li>Vanilla</li></ul></section>
 </div>
-<a class="project-link" href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-ExportSelected-v.1.0.py" target="_blank" rel="noopener noreferrer"><span class="button-label">GET</span></a>
+
 </div>
 </article>
 </section>
@@ -470,7 +490,7 @@ function alignGrid(){
     const headerStyles=getComputedStyle(document.querySelector("header"));
     const headerBaseline=baselineOffset(parseFloat(headerStyles.fontSize),24);
     document.body.style.setProperty("--header-top-padding",(step-headerBaseline)+"px");
-    const titleStyles=getComputedStyle(document.querySelector(".card-text>h2"));
+    const titleStyles=getComputedStyle(document.querySelector(".card-title-row>h2"));
     const titleBaseline=baselineOffset(parseFloat(titleStyles.fontSize),48);
     const detailStyles=getComputedStyle(document.querySelector(".card-text>p"));
     const detailBaseline=baselineOffset(parseFloat(detailStyles.fontSize),24);
