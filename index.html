@@ -166,14 +166,14 @@ header>.brand{justify-self:start;white-space:nowrap}
 /* Outlined project actions; independent radius token and baseline-sized hit area. */
 :root{--radius-button:6px}
 .card-title-row>.project-link{display:flex;align-items:center;justify-content:center;width:fit-content;height:36px;min-height:36px;padding:0 24px;border:1px solid currentColor;border-radius:var(--radius-button);background:transparent;color:inherit;text-transform:uppercase;text-decoration:none;position:relative;top:0;line-height:24px;white-space:nowrap}
-.card-title-row>.project-link>.button-label{position:relative;top:var(--pill-optical-offset,0px)}
+.card-title-row>.project-link>.button-label{position:relative;top:var(--button-optical-offset,0px)}
 .card-title-row>a.project-link:hover,.card-title-row>a.project-link:focus-visible{background:var(--red);color:#242424;border-color:var(--red);text-decoration:none}
 .card-title-row>a.project-link:focus-visible{outline:1px solid #fff;outline-offset:3px}
 .card-title-row>.project-link[aria-disabled="true"]{cursor:default}
 /* Fixed-width feed; the GET button is centered on the 24px title cap height. */
 .card-title-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start}
 .card-title-row>h2{min-width:0}
-.card-title-row>.project-link{margin:0;top:calc((var(--baseline) - 36px)/2);justify-self:end}
+.card-title-row>.project-link{margin:0 -3px 0 0;top:calc((var(--baseline) - 36px)/2);justify-self:end}
 @media(max-width:480px){.card-title-row{column-gap:12px}}
 </style>
 </head>
@@ -510,6 +510,13 @@ function alignGrid(){
         const inkCenter=baselineOffset(size,line)+(ink.actualBoundingBoxDescent-ink.actualBoundingBoxAscent)/2;
         label.style.setProperty("--label-optical-offset",(line/2-inkCenter)+"px");
       });
+      const buttonLabel=document.querySelector(".button-label");
+      const buttonStyle=getComputedStyle(buttonLabel);
+      const buttonSize=parseFloat(buttonStyle.fontSize),buttonLine=parseFloat(buttonStyle.lineHeight);
+      ctx.font=buttonStyle.fontWeight+" "+buttonSize+"px "+buttonStyle.fontFamily;
+      const buttonInk=ctx.measureText(buttonLabel.textContent);
+      const buttonCenter=baselineOffset(buttonSize,buttonLine)+(buttonInk.actualBoundingBoxDescent-buttonInk.actualBoundingBoxAscent)/2;
+      if(Number.isFinite(buttonCenter))document.body.style.setProperty("--button-optical-offset",(buttonLine/2-buttonCenter)+"px");
       ctx.font=pillStyle.fontWeight+" "+pillSize+"px "+pillStyle.fontFamily;
       const metrics=ctx.measureText("H");
       const cap=metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent;
