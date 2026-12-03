@@ -51,7 +51,7 @@ article p{margin:var(--s1) 0 var(--s2);color:inherit}
 #info[hidden],#projects[hidden]{display:none}
 #info p{margin-top:8px;max-width:65ch}
 @media(max-width:700px){body{padding:var(--s3)}header{gap:var(--s2);margin-bottom:var(--s6);flex-wrap:wrap}nav{gap:16px}.projects{grid-template-columns:1fr}}
-.project-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:var(--s4);font-size:var(--text-detail);line-height:var(--line-detail)}
+.project-details{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:var(--s4);font-size:var(--text-detail);line-height:var(--line-detail)}
 .project-details h3{font:inherit;margin:0 0 var(--s2);color:inherit}
 .project-details ul{list-style:none;padding:0;margin:0;color:inherit}
 .project-details li{margin:0 0 var(--s1);overflow-wrap:anywhere}
@@ -95,7 +95,7 @@ article .card-text > p{line-height:var(--line-description)}
 /* Center the visible uppercase glyphs, rather than the font's line box. */
 .pill-label{display:block;position:relative;top:var(--pill-optical-offset,0px);line-height:var(--line-small)}
 /* Fixed 24px gutters; 8:5 teaser frame proportions. */
-body{padding:24px}
+body{padding:24px 12px}
 .projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .slides>.preview{height:auto;aspect-ratio:8/5}
 @media(max-width:700px){.projects{grid-template-columns:1fr}}
@@ -107,8 +107,8 @@ body{padding:24px}
 .tags button:disabled{cursor:default;opacity:1}
 body.grid-visible::after{content:""}
 .brand{cursor:pointer}
-/* Four equal desktop subcolumns, two on mobile, with one shared gutter. */
-.project-details{column-gap:24px}
+/* Details are stacked in one column. */
+.project-details{row-gap:24px;column-gap:0}
 body.grid-visible::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:9999;background-image:var(--column-grid,none)}
 /* Neutral filters are inverted on the dark page; category fills are retained. */
 .tags button[data-filter="all"]{color:#fff;border-color:#fff}
@@ -117,7 +117,7 @@ body{background:#242424;color:#fff}
 /* Persistent underline on project download links, including pending labels. */
 .project-link,.project-link:hover,.project-link:focus,.project-link:visited{text-decoration:underline;text-underline-offset:3px}
 /* Sticky full-width header; keep the existing wordmark baseline and content offset. */
-header{position:sticky;top:0;z-index:100;background:#242424;margin-top:-24px;margin-inline:-24px;padding:24px 24px 0;height:36px}
+header{position:sticky;top:0;z-index:100;background:#242424;margin-top:-24px;margin-inline:-12px;padding:24px 12px 0;height:36px}
 /* Inset the text block without changing the teaser or metadata. */
 .card-text{min-width:0;padding-left:3px;padding-right:3px}
 /* Responsive editorial wordmark and fixed card rhythm. */
@@ -138,7 +138,7 @@ header{margin-bottom:12px}
 .slides>.preview img,.slides>.preview svg{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 /* One global baseline: document y=0, then every 24px. */
 body::after{background-position:0 0}
-header{height:36px;min-height:36px;margin-top:-24px;margin-bottom:36px;padding:var(--header-top-padding,7px) 24px 0;align-items:flex-start;flex-wrap:nowrap}
+header{height:36px;min-height:36px;margin-top:-24px;margin-bottom:36px;padding:var(--header-top-padding,7px) 12px 0;align-items:flex-start;flex-wrap:nowrap}
 .brand{top:0;line-height:24px}
 .hero-wordmark{margin:0}
 .hero-wordmark svg{width:100%;height:auto;overflow:visible}
@@ -153,7 +153,7 @@ article .card-text>p{position:relative;top:var(--detail-baseline-shift,0px);line
 /* Chronological single-column layout. Preserve the former desktop card width. */
 header{justify-content:center}
 main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
-.projects{grid-template-columns:minmax(0,1fr);row-gap:calc(var(--baseline)*4)}
+.projects{grid-template-columns:minmax(0,1fr);row-gap:calc(var(--baseline)*4);column-gap:0}
 @media(max-width:700px){main{width:100%}}
 </style>
 </head>
@@ -435,16 +435,9 @@ function alignGrid(){
   cancelAnimationFrame(gridFrame);
   gridFrame=requestAnimationFrame(()=>{
     const step=24;
-    const space=24;
     const mainRect=document.querySelector("main").getBoundingClientRect();
     const leftEdge=mainRect.left-document.body.getBoundingClientRect().left;
-    const subcolumns=2;
-    const subwidth=(mainRect.width-space)/subcolumns;
-    const edges=[];
-    for(let i=0;i<subcolumns;i++){
-      const left=leftEdge+i*(subwidth+space);
-      edges.push(left,left+subwidth);
-    }
+    const edges=[leftEdge,leftEdge+mainRect.width];
     const stops=["transparent 0px"];
     for(const edge of edges){
       stops.push("transparent "+edge+"px","rgba(229,45,38,.3) "+edge+"px","rgba(229,45,38,.3) "+(edge+1)+"px","transparent "+(edge+1)+"px");
