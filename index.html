@@ -116,6 +116,8 @@ body.grid-visible::before{content:"";position:absolute;inset:0;pointer-events:no
 body{background:#242424;color:#fff}
 /* Persistent underline on project download links, including pending labels. */
 .project-link,.project-link:hover,.project-link:focus,.project-link:visited{text-decoration:underline;text-underline-offset:3px}
+/* Sticky full-width header; keep the existing wordmark baseline and content offset. */
+header{position:sticky;top:0;z-index:100;background:#242424;margin-top:-24px;margin-inline:-24px;padding:24px 24px 0}
 </style>
 </head>
 <body id="top">
