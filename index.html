@@ -120,11 +120,21 @@ body{background:#242424;color:#fff}
 header{position:sticky;top:0;z-index:100;background:#242424;margin-top:-24px;margin-inline:-24px;padding:24px 24px 0;height:36px}
 /* Inset the text block without changing the teaser or metadata. */
 .card-text{padding-inline:6px;min-width:0}
+/* Responsive editorial wordmark and fixed card rhythm. */
+@font-face{font-family:"Displace Serif";src:url("./DisplaceSerif-Light.woff2") format("woff2"),url("./DisplaceSerif-Light.woff") format("woff");font-weight:300;font-style:normal;font-display:swap}
+header{margin-bottom:36px}
+.hero-wordmark{display:block;width:100%;margin:0 0 24px;line-height:1;font-family:"Displace Serif",serif;font-weight:300}
+.hero-wordmark svg{display:block;width:100%;height:auto;overflow:visible}
+.hero-wordmark text{font-family:"Displace Serif",serif;font-weight:300;font-kerning:none;fill:currentColor}
+.projects{row-gap:48px;column-gap:24px;margin-top:var(--projects-grid-offset,0px)}
+.projects>article{padding-bottom:var(--row-alignment,0px)}
+.card-text{padding:0 6px}
 </style>
 </head>
 <body id="top">
-<header><a class="brand" href="#top" role="button" aria-pressed="false" title="Toggle baseline grid">fleshncode</a></header>
+<header><a class="brand" href="#top" role="button" aria-pressed="false" title="Toggle baseline grid">Denis Serebryakov</a></header>
 <main>
+<h1 class="hero-wordmark" aria-label="FLESHNCODE"><svg aria-hidden="true" focusable="false" viewBox="0 0 1000 100" width="1000" height="100"><text x="0" y="100" font-size="142.857">FLESHNCODE</text></svg></h1>
 <div class="tags" id="tags" aria-label="Filter projects" hidden>
 <div class="filter-group" aria-label="Platform">
 <button type="button" data-filter="all" aria-pressed="true">All</button>
@@ -274,6 +284,59 @@ function baselineOffset(size,line){
   const offset=marker.getBoundingClientRect().top-probe.getBoundingClientRect().top;
   probe.remove();return offset;
 }
+const hero=document.querySelector(".hero-wordmark");
+const heroSvg=hero.querySelector("svg");
+const heroText=heroSvg.querySelector("text");
+const heroLetters=Array.from("FLESHNCODE");
+const heroContext=document.createElement("canvas").getContext("2d");
+const projects=document.querySelector("#projects");
+function fitHero(){
+  const width=hero.getBoundingClientRect().width;
+  if(!heroContext||width<=0)return null;
+  const step=24, capRatio=.7;
+  let cap=205, size, metrics, natural;
+  function measure(){
+    size=cap/capRatio;
+    heroContext.font='300 '+size+'px "Displace Serif"';
+    heroContext.fontKerning="none";
+    metrics=heroLetters.map(letter=>heroContext.measureText(letter));
+    natural=metrics[0].actualBoundingBoxLeft+metrics.slice(0,-1).reduce((sum,g)=>sum+g.width,0)+metrics[metrics.length-1].actualBoundingBoxRight;
+  }
+  measure();
+  while(natural>width&&cap>step){cap-=step;measure();}
+  if(natural>width&&natural>0){cap*=width/natural;measure();}
+  const tracking=Math.max(0,(width-natural)/(heroLetters.length-1));
+  const ascent=Math.max(cap,...metrics.map(g=>g.actualBoundingBoxAscent));
+  const descent=Math.max(0,...metrics.map(g=>g.actualBoundingBoxDescent));
+  const height=ascent+descent;
+  heroSvg.setAttribute("viewBox","0 0 "+width+" "+height);
+  heroSvg.setAttribute("width",width);
+  heroSvg.setAttribute("height",height);
+  heroText.setAttribute("font-size",size);
+  heroText.setAttribute("y",ascent);
+  heroText.removeAttribute("x");
+  let x=metrics[0].actualBoundingBoxLeft;
+  heroText.replaceChildren(...heroLetters.map((letter,i)=>{
+    const span=document.createElementNS("http://www.w3.org/2000/svg","tspan");
+    span.setAttribute("x",x);span.textContent=letter;
+    x+=metrics[i].width+tracking;
+    return span;
+  }));
+  return hero.getBoundingClientRect().top-document.body.getBoundingClientRect().top+ascent;
+}
+function alignProjectRows(origin,step){
+  projects.style.setProperty("--projects-grid-offset","0px");
+  const y=projects.getBoundingClientRect().top-document.body.getBoundingClientRect().top;
+  const offset=((origin-y)%step+step)%step;
+  projects.style.setProperty("--projects-grid-offset",(offset<.01||step-offset<.01?0:offset)+"px");
+  const cards=[...projects.querySelectorAll("article")];
+  cards.forEach(card=>card.style.setProperty("--row-alignment","0px"));
+  cards.forEach(card=>{
+    if(!card.getClientRects().length)return;
+    const h=card.getBoundingClientRect().height;
+    card.style.setProperty("--row-alignment",Math.max(0,Math.ceil((h-.01)/step)*step-h)+"px");
+  });
+}
 let gridFrame=0;
 function alignGrid(){
   cancelAnimationFrame(gridFrame);
@@ -295,7 +358,10 @@ function alignGrid(){
     }
     stops.push("transparent 100%");
     document.body.style.setProperty("--column-grid","linear-gradient(to right,"+stops.join(",")+")");
-    document.body.style.setProperty("--baseline-origin","0px");
+    const heroBaseline=fitHero();
+    const origin=heroBaseline===null?0:((heroBaseline%step)+step)%step;
+    document.body.style.setProperty("--baseline-origin",origin+"px");
+    alignProjectRows(origin,step);
     const pillStyle=getComputedStyle(document.querySelector(".pill-label"));
     const pillSize=parseFloat(pillStyle.fontSize), pillLine=parseFloat(pillStyle.lineHeight);
     const ctx=document.createElement("canvas").getContext("2d");
@@ -315,6 +381,7 @@ window.addEventListener("resize",alignGrid);
 window.addEventListener("hashchange",alignGrid);
 filters.forEach(button=>button.addEventListener("click",alignGrid));
 document.fonts.ready.then(alignGrid);
+document.fonts.load('300 100px "Displace Serif"',"FLESHNCODE").then(alignGrid).catch(()=>{});
 alignGrid();
 </script>
 </body>
