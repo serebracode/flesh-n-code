@@ -165,10 +165,10 @@ main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
 .details-accordion[open]>summary::after{content:"−"}
 .details-accordion>.project-details{margin-top:24px}
 /* Details and the existing project link share a single baseline. */
-.card-actions{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:12px;align-items:start;margin-top:24px;position:relative;top:var(--detail-baseline-shift,0px);font-size:var(--text-detail);line-height:24px}
+.card-actions{display:grid;grid-template-columns:minmax(0,1fr) 96px;column-gap:12px;align-items:start;margin-top:24px;position:relative;top:var(--detail-baseline-shift,0px);font-size:var(--text-detail);line-height:24px}
 .card-actions>.details-accordion{grid-column:1/-1;grid-row:1;top:0}
-.card-actions>.project-link{grid-column:2;grid-row:1;justify-self:end;text-align:right;position:relative;top:0;z-index:1;margin:0;max-width:100%;min-width:0;overflow-wrap:anywhere}
-.card-actions summary{min-height:var(--actions-line-height,24px)}
+.card-actions>.project-link{grid-column:1;grid-row:1;justify-self:start;text-align:left;position:relative;top:0;z-index:1;margin:0;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.card-actions summary{min-height:var(--actions-line-height,24px);margin-left:auto}
 </style>
 </head>
 <body id="top">
