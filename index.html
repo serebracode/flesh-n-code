@@ -164,7 +164,8 @@ main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
 header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:6px;align-items:start;justify-content:initial}
 header>.brand{justify-self:start;white-space:nowrap}
 .header-wordmark{justify-self:center;white-space:nowrap}
-.header-contact{justify-self:end;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.header-contact{justify-self:end;text-decoration:none;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
+.header-contact:hover,.header-contact:focus-visible{text-decoration:underline}
 @media(max-width:520px){header{font-size:clamp(10px,3.1vw,15px);column-gap:3px}}
 </style>
 </head>
