@@ -162,7 +162,19 @@ header>.brand{justify-self:start;white-space:nowrap}
 .header-wordmark{justify-self:center;white-space:nowrap}
 .header-contact{justify-self:end;text-decoration:none;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
 .header-contact:hover,.header-contact:focus-visible{text-decoration:underline}
-@media(max-width:520px){header{font-size:clamp(10px,3.1vw,15px);column-gap:3px}}
+/* Portrait phones retain the 15px type; only the inter-label spaces flex. */
+@media(max-width:700px) and (orientation:portrait){
+  header{font-size:var(--text-detail);grid-template-columns:max-content minmax(6px,1fr) max-content minmax(6px,2fr) max-content;column-gap:0}
+  header>.brand{grid-column:1}
+  header>.header-wordmark{grid-column:3}
+  header>.header-contact{grid-column:5}
+}
+@media(max-width:350px) and (orientation:portrait){
+  header{grid-template-columns:max-content 1fr max-content;grid-template-rows:24px 24px;row-gap:0;height:60px;min-height:60px}
+  header>.brand{grid-column:1/-1;grid-row:1}
+  header>.header-wordmark{grid-column:1;grid-row:2;justify-self:start}
+  header>.header-contact{grid-column:3;grid-row:2}
+}
 /* Outlined project actions; independent radius token and baseline-sized hit area. */
 :root{--radius-button:6px}
 .card-title-row>.project-link{display:flex;align-items:center;justify-content:center;width:fit-content;height:36px;min-height:36px;padding:0 24px;border:1px solid currentColor;border-radius:var(--radius-button);background:transparent;color:inherit;text-transform:uppercase;text-decoration:none;position:relative;top:0;line-height:24px;white-space:nowrap}
