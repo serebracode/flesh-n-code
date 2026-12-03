@@ -31,7 +31,7 @@ a:hover{text-decoration:underline}
 @media(max-width:700px){.filter-group+.filter-group{margin-left:0}}
 [hidden]{display:none!important}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s8) var(--s4)}
-.preview{display:flex;aspect-ratio:4/3;align-items:center;justify-content:center;background:#f2f2f2;overflow:hidden}
+.preview{display:flex;aspect-ratio:8/5;align-items:center;justify-content:center;background:#f2f2f2;overflow:hidden}
 .preview svg,.preview img{display:block;width:100%;height:100%;object-fit:cover}
 h1,h2,p{font-size:inherit;font-weight:400;margin:0}
 article h2{margin-top:0;text-transform:none}
@@ -94,10 +94,10 @@ article h2,article .card-text > p{overflow-wrap:anywhere}
 article .card-text > p{line-height:var(--line-description)}
 /* Center the visible uppercase glyphs, rather than the font's line box. */
 .pill-label{display:block;position:relative;top:var(--pill-optical-offset,0px);line-height:var(--line-small)}
-/* Fixed 24px gutters; 4:3 teaser frame proportions. */
+/* Fixed 24px gutters; 8:5 teaser frame proportions. */
 body{padding:24px 12px}
 .projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
-.slides>.preview{height:auto;aspect-ratio:4/3}
+.slides>.preview{height:auto;aspect-ratio:8/5}
 @media(max-width:700px){.projects{grid-template-columns:1fr}}
 .paid{--ink:#16823A;--tint:#e5f4e8}
 .pill.paid{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -130,7 +130,7 @@ header{margin-bottom:12px}
 .projects>article{padding-bottom:var(--row-alignment,0px)}
 /* Crop previews vertically to complete baseline intervals without stretching artwork. */
 .slides{height:var(--teaser-height,auto);overflow-y:hidden}
-.slides>.preview{height:var(--teaser-height,auto);aspect-ratio:4/3}
+.slides>.preview{height:var(--teaser-height,auto);aspect-ratio:8/5}
 .slides>.preview img,.slides>.preview svg{width:100%;height:100%;object-fit:cover;object-position:center}
 /* A fixed-width frame, independent of the source image's intrinsic dimensions. */
 .teaser,.slides{width:100%;min-width:0}
@@ -429,7 +429,7 @@ function alignProjectRows(origin,step,heroBaseline){
   // Round to the closest baseline height; preserve the full column width.
   for(const track of projects.querySelectorAll(".slides")){
     if(!track.getClientRects().length)continue;
-    const naturalHeight=track.getBoundingClientRect().width*3/4;
+    const naturalHeight=track.getBoundingClientRect().width*5/8;
     const height=Math.max(step,Math.round(naturalHeight/step)*step);
     track.style.setProperty("--teaser-height",height+"px");
   }
