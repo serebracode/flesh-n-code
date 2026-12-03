@@ -9,7 +9,7 @@
 :root{--red:#E52D26;--blue:#1748C7;--yellow:#F9D51C;--black:#111;--white:#fff;--unit:6px;--s1:calc(var(--unit)*1);--s2:calc(var(--unit)*2);--s3:calc(var(--unit)*3);--s4:calc(var(--unit)*4);--s5:calc(var(--unit)*5);--s6:calc(var(--unit)*6);--s8:calc(var(--unit)*8);--s12:calc(var(--unit)*12);--text-small:var(--text-detail);--line-small:var(--s4);--text-detail:15px;--line-detail:var(--s4);--text-main:35.8208955224px;--line-main:var(--s8);--baseline:var(--s4);--line-description:var(--line-detail);--radius:calc(var(--baseline)/2)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;padding:var(--s4);color:#fff;background:#000;font:400 var(--text-main)/var(--line-main) "Nekst Mono",monospace}
+body{margin:0;padding:var(--s4);color:#fff;background:#242424;font:400 var(--text-main)/var(--line-main) "Nekst Mono",monospace}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);margin-bottom:var(--s8)}
 .brand{font-size:inherit;text-decoration:none}
 nav{display:flex;gap:var(--s4)}
@@ -113,13 +113,15 @@ body.grid-visible::before{content:"";position:absolute;inset:0;pointer-events:no
 /* Neutral filters are inverted on the dark page; category fills are retained. */
 .tags button[data-filter="all"]{color:#fff;border-color:#fff}
 .tags button[data-filter="all"]:hover,.tags button[data-filter="all"][aria-pressed="true"]{color:#000;background:#fff;border-color:#fff}
-body{background:#000;color:#fff}
+body{background:#242424;color:#fff}
+/* Persistent underline on project download links, including pending labels. */
+.project-link,.project-link:hover,.project-link:focus,.project-link:visited{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body id="top">
 <header><a class="brand" href="#top" role="button" aria-pressed="false" title="Toggle baseline grid">fleshncode</a></header>
 <main>
-<div class="tags" id="tags" aria-label="Filter projects">
+<div class="tags" id="tags" aria-label="Filter projects" hidden>
 <div class="filter-group" aria-label="Platform">
 <button type="button" data-filter="all" aria-pressed="true">All</button>
 <button type="button" class="platform" data-filter="Glyphs" data-group="platform" aria-pressed="false">Glyphs</button>
@@ -152,7 +154,20 @@ body{background:#000;color:#fff}
 <section><h3>Features:</h3><ul><li>Direct outline drawing</li><li>Oval/rectangular nibs</li><li>Angle/Width/Weight controls</li><li>Foreground/background drawing</li><li>Selective stroke erasing</li></ul></section>
 <section><h3>Supported:</h3><ul><li>Glyphs 3</li><li title="Experimental compatibility">Glyphs 4</li></ul></section>
 </div>
-<span class="project-link" aria-disabled="true">Get Nibb Trial ↗</span>
+<span class="project-link" aria-disabled="true">Get Nibb Trial</span>
+</article>
+<article data-platform="macOS|Digitone 2" data-type="Application">
+<div class="teaser" aria-label="Project teaser">
+<div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="DigiTool placeholder"><text x="320" y="240" text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace">DigiTool</text></svg></div></div>
+</div>
+<div class="metadata"><span class="pill platform">macOS</span><span class="pill platform">Digitone 2</span><span class="pill software">Application</span></div>
+<h2>DigiTool</h2>
+<p>A native macOS utility for developing Elektron Digitone II sounds through perceptual controls, with direct access to hardware parameters and live MIDI preview.</p>
+<div class="project-details">
+<section><h3>Features:</h3><ul><li>15 Character controls</li><li>FM Tone/FM Drum/Wavetone/Swarmer</li><li>Editable hardware parameters</li><li>Bidirectional MIDI CC/NRPN</li><li>Eight-slot sound bank</li><li>Undo/Redo and JSON export</li></ul></section>
+<section><h3>Supported:</h3><ul><li>Elektron Digitone II</li><li>macOS 13+</li><li>Apple Silicon/Intel</li><li>Read Sound: FM Drum / Multi-Mode (OS 1.12 build 0062)</li></ul></section>
+</div>
+<span class="project-link" aria-disabled="true">Get DigiTool</span>
 </article>
 <article data-platform="Figma" data-type="Plugin" data-access="Free">
 <div class="teaser" aria-label="Project teaser">
@@ -165,7 +180,7 @@ body{background:#000;color:#fff}
 <section><h3>Features:</h3><ul><li>Live preview layers</li><li>Specific display resolutions</li><li>Physical-size preview</li><li>OLED/LCD simulation</li><li>Pixel-level inspection</li></ul></section>
 <section><h3>Supported selected models:</h3><ul><li>Akai</li><li>Anbernic</li><li>Elektron</li><li>Korg</li><li>Monome</li><li>M-VAVE</li><li>Roland</li><li>TrimUI</li></ul></section>
 </div>
-<a class="project-link" href="https://www.figma.com/community/plugin/1709192336447184099/firmware-display-simulator" target="_blank" rel="noopener noreferrer">Plugin page →</a>
+<a class="project-link" href="https://www.figma.com/community/plugin/1709192336447184099/firmware-display-simulator" target="_blank" rel="noopener noreferrer">Get plugin</a>
 </article>
 <article data-platform="Glyphs" data-type="Script">
 <div class="teaser" aria-label="Project teaser">
@@ -173,7 +188,12 @@ body{background:#000;color:#fff}
 </div>
 <div class="metadata"><span class="pill platform">Glyphs</span><span class="pill software">Script</span></div>
 <h2>Demo Generation</h2>
-<p>Glyphs script for generating demo versions of fonts.</p>
+<p>Generate evaluation versions of fonts from a copy of the active Glyphs source, with a reduced character set and optional demo restrictions.</p>
+<div class="project-details">
+<section><h3>Features:</h3><ul><li>Latin/Cyrillic subset</li><li>Demo family suffix and license</li><li>Optional glyph substitutions</li><li>Custom .notdef mark</li><li>Source generation/TTF export</li></ul></section>
+<section><h3>Supported:</h3><ul><li>Glyphs 3+</li><li>Vanilla</li></ul></section>
+</div>
+<a class="project-link" href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-DemoGeneration-v.1.0.py" target="_blank" rel="noopener noreferrer">Get Demo Generation</a>
 </article>
 <article data-platform="Glyphs" data-type="Script">
 <div class="teaser" aria-label="Project teaser">
@@ -181,16 +201,12 @@ body{background:#000;color:#fff}
 </div>
 <div class="metadata"><span class="pill platform">Glyphs</span><span class="pill software">Script</span></div>
 <h2>Export Selected Instances</h2>
-<p>Glyphs script for exporting selected font instances as Glyphs, TTF or OTF files.</p>
-</article>
-<article data-platform="macOS|Digitone 2" data-type="Application">
-<div class="teaser" aria-label="Project teaser">
-<div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="DigiTool placeholder"><text x="320" y="240" text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace">DigiTool</text></svg></div></div>
+<p>Select and export individual font instances from the active Glyphs document without changing the source font's export selection.</p>
+<div class="project-details">
+<section><h3>Features:</h3><ul><li>Individual/multiple instance selection</li><li>Interpolated source export</li><li>TTF/OTF export</li><li>Remove overlap/Autohint</li><li>Production names</li><li>Destination folder selection</li></ul></section>
+<section><h3>Supported:</h3><ul><li>Glyphs 3+</li><li>Vanilla</li></ul></section>
 </div>
-<div class="metadata"><span class="pill platform">macOS</span><span class="pill platform">Digitone 2</span><span class="pill software">Application</span></div>
-<h2>DigiTool</h2>
-<p>Native macOS utility for designing Elektron Digitone II sounds through perceptual controls.</p>
-
+<a class="project-link" href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-ExportSelected-v.1.0.py" target="_blank" rel="noopener noreferrer">Get Export Selected Instances</a>
 </article>
 </section>
 <section id="info"><h2>Info</h2><p>Independent projects by Denis Serebryakov.</p></section>
@@ -278,7 +294,7 @@ function alignGrid(){
     }
     const headerStyles=getComputedStyle(document.querySelector("header"));
     const headerBaseline=baselineOffset(parseFloat(headerStyles.fontSize),parseFloat(headerStyles.lineHeight));
-    document.body.style.setProperty("--header-baseline-offset",(step-headerBaseline)+"px");
+    document.body.style.setProperty("--header-baseline-offset",(-headerBaseline)+"px");
   });
 }
 window.addEventListener("resize",alignGrid);
