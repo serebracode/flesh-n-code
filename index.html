@@ -137,6 +137,18 @@ header{margin-bottom:12px}
 .teaser,.slides{width:100%;min-width:0}
 .slides>.preview{position:relative;flex:0 0 100%;width:100%;min-width:0;max-width:100%;aspect-ratio:auto}
 .slides>.preview img,.slides>.preview svg{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+/* One global baseline: document y=0, then every 24px. */
+body::after{background-position:0 0}
+header{height:36px;min-height:36px;margin-top:-24px;margin-bottom:12px;padding:var(--header-top-padding,7px) 24px 0;align-items:flex-start;flex-wrap:nowrap}
+.brand{top:0;line-height:24px}
+.hero-wordmark{margin:0}
+.hero-wordmark svg{width:100%;height:auto;overflow:visible}
+.card-text{padding:0 6px}
+.card-text>h2{line-height:48px;position:relative;top:var(--title-baseline-shift,0px);margin:0 0 -24px}
+article .card-text>p{position:relative;top:var(--detail-baseline-shift,0px);line-height:24px;margin:0}
+.card-text>.project-details,.card-text>.project-link{position:relative;top:var(--detail-baseline-shift,0px);line-height:24px}
+.project-details h3,.project-details li{line-height:24px}
+.metadata{row-gap:0}
 </style>
 </head>
 <body id="top">
@@ -301,8 +313,10 @@ const projects=document.querySelector("#projects");
 function fitHero(){
   const width=hero.getBoundingClientRect().width;
   if(!heroContext||width<=0)return null;
-  const step=24, capRatio=.7;
-  let cap=205, size, metrics, natural;
+  const step=24;
+  heroContext.font='300 1000px "Displace Serif"';
+  const capRatio=heroContext.measureText("H").actualBoundingBoxAscent/1000||.7;
+  let cap=216, size, metrics, natural;
   function measure(){
     size=cap/capRatio;
     heroContext.font='300 '+size+'px "Displace Serif"';
@@ -312,11 +326,10 @@ function fitHero(){
   }
   measure();
   while(natural>width&&cap>step){cap-=step;measure();}
-  if(natural>width&&natural>0){cap*=width/natural;measure();}
   const tracking=Math.max(0,(width-natural)/(heroLetters.length-1));
-  const ascent=Math.max(cap,...metrics.map(g=>g.actualBoundingBoxAscent));
-  const descent=Math.max(0,...metrics.map(g=>g.actualBoundingBoxDescent));
-  const height=ascent+descent;
+  // The flat capitals define the grid; normal round-letter overshoots remain visible.
+  const ascent=cap;
+  const height=cap;
   heroSvg.setAttribute("viewBox","0 0 "+width+" "+height);
   heroSvg.setAttribute("width",width);
   heroSvg.setAttribute("height",height);
@@ -373,10 +386,18 @@ function alignGrid(){
     }
     stops.push("transparent 100%");
     document.body.style.setProperty("--column-grid","linear-gradient(to right,"+stops.join(",")+")");
+    const headerStyles=getComputedStyle(document.querySelector("header"));
+    const headerBaseline=baselineOffset(parseFloat(headerStyles.fontSize),24);
+    document.body.style.setProperty("--header-top-padding",(step-headerBaseline)+"px");
+    const titleStyles=getComputedStyle(document.querySelector(".card-text>h2"));
+    const titleBaseline=baselineOffset(parseFloat(titleStyles.fontSize),48);
+    const detailStyles=getComputedStyle(document.querySelector(".card-text>p"));
+    const detailBaseline=baselineOffset(parseFloat(detailStyles.fontSize),24);
+    document.body.style.setProperty("--title-baseline-shift",(step-titleBaseline)+"px");
+    document.body.style.setProperty("--detail-baseline-shift",(step-detailBaseline)+"px");
     const heroBaseline=fitHero();
-    const origin=heroBaseline===null?0:((heroBaseline%step)+step)%step;
-    document.body.style.setProperty("--baseline-origin",origin+"px");
-    alignProjectRows(origin,step,heroBaseline);
+    document.body.style.setProperty("--baseline-origin","0px");
+    alignProjectRows(0,step,heroBaseline);
     const pillStyle=getComputedStyle(document.querySelector(".pill-label"));
     const pillSize=parseFloat(pillStyle.fontSize), pillLine=parseFloat(pillStyle.lineHeight);
     const ctx=document.createElement("canvas").getContext("2d");
@@ -387,9 +408,7 @@ function alignGrid(){
       const center=baselineOffset(pillSize,pillLine)-(metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)/2;
       if(Number.isFinite(center)&&cap>0)document.body.style.setProperty("--pill-optical-offset",(pillLine/2-center)+"px");
     }
-    const headerStyles=getComputedStyle(document.querySelector("header"));
-    const headerBaseline=baselineOffset(parseFloat(headerStyles.fontSize),parseFloat(headerStyles.lineHeight));
-    document.body.style.setProperty("--header-baseline-offset",(-headerBaseline)+"px");
+
   });
 }
 window.addEventListener("resize",alignGrid);
