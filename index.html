@@ -126,9 +126,13 @@ header{margin-bottom:36px}
 .hero-wordmark{display:block;width:100%;margin:0 0 24px;line-height:1;font-family:"Displace Serif",serif;font-weight:300}
 .hero-wordmark svg{display:block;width:100%;height:auto;overflow:visible}
 .hero-wordmark text{font-family:"Displace Serif",serif;font-weight:300;font-kerning:none;fill:currentColor}
-.projects{row-gap:48px;column-gap:24px;margin-top:var(--projects-grid-offset,0px)}
+.projects{row-gap:48px;column-gap:24px;margin-top:0;padding-top:var(--projects-grid-offset,0px)}
 .projects>article{padding-bottom:var(--row-alignment,0px)}
 .card-text{padding:0 6px}
+/* Crop previews vertically to complete baseline intervals without stretching artwork. */
+.slides{height:var(--teaser-height,auto);overflow-y:hidden}
+.slides>.preview{height:var(--teaser-height,auto);aspect-ratio:16/9}
+.slides>.preview img,.slides>.preview svg{width:100%;height:100%;object-fit:cover;object-position:center}
 </style>
 </head>
 <body id="top">
@@ -189,7 +193,7 @@ header{margin-bottom:36px}
 </article>
 <article data-platform="macOS|Digitone 2" data-type="Application">
 <div class="teaser" aria-label="Project teaser">
-<div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="DigiTool placeholder"><text x="320" y="240" text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace">DigiTool</text></svg></div></div>
+<div class="slides"><div class="preview"><svg viewBox="0 60 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="DigiTool placeholder"><text x="320" y="240" text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace">DigiTool</text></svg></div></div>
 </div>
 <div class="metadata"><span class="pill platform">macOS</span><span class="pill platform">Digitone 2</span><span class="pill software">Application</span></div>
 <div class="card-text">
@@ -204,7 +208,7 @@ header{margin-bottom:36px}
 </article>
 <article data-platform="Glyphs" data-type="Script">
 <div class="teaser" aria-label="Project teaser">
-<div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="Demo Generation placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="240">Demo</tspan></text></svg></div></div>
+<div class="slides"><div class="preview"><svg viewBox="0 60 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Demo Generation placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="240">Demo</tspan></text></svg></div></div>
 </div>
 <div class="metadata"><span class="pill platform">Glyphs</span><span class="pill software">Script</span></div>
 <div class="card-text">
@@ -219,7 +223,7 @@ header{margin-bottom:36px}
 </article>
 <article data-platform="Glyphs" data-type="Script">
 <div class="teaser" aria-label="Project teaser">
-<div class="slides"><div class="preview"><svg viewBox="0 60 640 360" role="img" aria-label="Export Selected Instances placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="206">Export</tspan><tspan x="320" y="274">Selected</tspan></text></svg></div></div>
+<div class="slides"><div class="preview"><svg viewBox="0 60 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Export Selected Instances placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="206">Export</tspan><tspan x="320" y="274">Selected</tspan></text></svg></div></div>
 </div>
 <div class="metadata"><span class="pill platform">Glyphs</span><span class="pill software">Script</span></div>
 <div class="card-text">
@@ -330,6 +334,13 @@ function alignProjectRows(origin,step){
   const offset=((origin-y)%step+step)%step;
   projects.style.setProperty("--projects-grid-offset",(offset<.01||step-offset<.01?0:offset)+"px");
   const cards=[...projects.querySelectorAll("article")];
+  // Measure the actual column width; crop at most one baseline interval.
+  for(const track of projects.querySelectorAll(".slides")){
+    if(!track.getClientRects().length)continue;
+    const naturalHeight=track.getBoundingClientRect().width*9/16;
+    const height=Math.max(step,Math.floor((naturalHeight+1e-6)/step)*step);
+    track.style.setProperty("--teaser-height",height+"px");
+  }
   cards.forEach(card=>card.style.setProperty("--row-alignment","0px"));
   cards.forEach(card=>{
     if(!card.getClientRects().length)return;
