@@ -152,6 +152,11 @@ article .card-text>p{position:relative;top:var(--detail-baseline-shift,0px);line
 /* One empty baseline interval before and after each project link. */
 .card-text>.project-link{margin:var(--baseline) 0}
 .card-text>.project-link+.project-details{margin-top:0}
+/* Chronological single-column layout. Preserve the former desktop card width. */
+header{justify-content:center}
+main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
+.projects{grid-template-columns:minmax(0,1fr);row-gap:48px}
+@media(max-width:700px){main{width:100%}}
 </style>
 </head>
 <body id="top">
@@ -369,7 +374,7 @@ function fitHero(){
   const step=24;
   heroContext.font='300 1000px "Displace Serif"';
   const capRatio=heroContext.measureText("H").actualBoundingBoxAscent/1000||.7;
-  let cap=216, size, metrics, natural;
+  let cap=48, size, metrics, natural;
   function measure(){
     size=cap/capRatio;
     heroContext.font='300 '+size+'px "Displace Serif"';
@@ -398,7 +403,13 @@ function fitHero(){
     x+=metrics[i].width+tracking;
     return span;
   }));
-  renderPixelWordmark(width,cap,size,positions);
+  // Pixelation is retained for future use but disabled for the chronology layout.
+  const pixelationEnabled=false;
+  if(pixelationEnabled)renderPixelWordmark(width,cap,size,positions);
+  else{
+    heroText.removeAttribute("visibility");
+    heroSvg.querySelector(".hero-pixels")?.remove();
+  }
   return hero.getBoundingClientRect().top-document.body.getBoundingClientRect().top+ascent;
 }
 function alignProjectRows(origin,step,heroBaseline){
@@ -426,14 +437,14 @@ function alignGrid(){
   cancelAnimationFrame(gridFrame);
   gridFrame=requestAnimationFrame(()=>{
     const step=24;
-    const viewport=document.documentElement.clientWidth;
-    const columns=viewport<=700?1:2;
     const space=24;
-    const subcolumns=columns*2;
-    const subwidth=(viewport-(subcolumns+1)*space)/subcolumns;
+    const mainRect=document.querySelector("main").getBoundingClientRect();
+    const leftEdge=mainRect.left-document.body.getBoundingClientRect().left;
+    const subcolumns=2;
+    const subwidth=(mainRect.width-space)/subcolumns;
     const edges=[];
     for(let i=0;i<subcolumns;i++){
-      const left=space+i*(subwidth+space);
+      const left=leftEdge+i*(subwidth+space);
       edges.push(left,left+subwidth);
     }
     const stops=["transparent 0px"];
