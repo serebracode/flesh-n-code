@@ -177,6 +177,9 @@ header>.brand{justify-self:start;white-space:nowrap}
 @media(max-width:480px){.card-title-row{column-gap:12px}}
 .slides>.preview-placeholder{background:#000}
 header{text-transform:uppercase}
+/* Free availability badge, aligned to the title cap-height band. */
+.project-access{display:inline-block;vertical-align:baseline;overflow:hidden;white-space:nowrap;height:var(--baseline);padding:0 var(--s2);margin-left:var(--s2);border-radius:calc(var(--baseline)/2);background:#16823A;color:#fff;font:400 var(--text-detail)/var(--baseline) "Nekst Mono",monospace;text-align:center}
+.project-access>.access-label{display:block;position:relative;top:var(--pill-optical-offset,0px)}
 </style>
 </head>
 <body id="top">
@@ -232,7 +235,7 @@ header{text-transform:uppercase}
 <div class="metadata" hidden><span class="pill platform">Figma</span><span class="pill software">Plugin</span><span class="pill access">Free</span></div>
 <div class="card-text">
 <div class="card-title-row">
-<h2>Firmware Display Simulator</h2>
+<h2>Firmware Display Simulator<span class="project-access"><span class="access-label">FREE</span></span></h2>
 <a class="project-link" href="https://www.figma.com/community/plugin/1709192336447184099/firmware-display-simulator" target="_blank" rel="noopener noreferrer"><span class="button-label">GET</span></a>
 </div>
 <p>Preview Figma designs at the native display resolution and approximate physical size of real hardware devices.</p>
@@ -270,7 +273,7 @@ header{text-transform:uppercase}
 <div class="metadata" hidden><span class="pill platform">Glyphs</span><span class="pill software">Script</span></div>
 <div class="card-text">
 <div class="card-title-row">
-<h2>Demo Generation</h2>
+<h2>Demo Generation<span class="project-access"><span class="access-label">FREE</span></span></h2>
 <a class="project-link" href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-DemoGeneration-v.1.0.py" target="_blank" rel="noopener noreferrer"><span class="button-label">GET</span></a>
 </div>
 <p>Generate evaluation versions of fonts from a copy of the active Glyphs source, with a reduced character set and optional demo restrictions.</p>
@@ -289,7 +292,7 @@ header{text-transform:uppercase}
 <div class="metadata" hidden><span class="pill platform">Glyphs</span><span class="pill software">Script</span></div>
 <div class="card-text">
 <div class="card-title-row">
-<h2>Export Selected Instances</h2>
+<h2>Export Selected Instances<span class="project-access"><span class="access-label">FREE</span></span></h2>
 <a class="project-link" href="https://github.com/serebracode/Glyphs-Scripts/blob/main/SerebroType-ExportSelected-v.1.0.py" target="_blank" rel="noopener noreferrer"><span class="button-label">GET</span></a>
 </div>
 <p>Select and export individual font instances from the active Glyphs document without changing the source font's export selection.</p>
