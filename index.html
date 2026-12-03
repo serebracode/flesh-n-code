@@ -313,6 +313,56 @@ const heroText=heroSvg.querySelector("text");
 const heroLetters=Array.from("FLESHNCODE");
 const heroContext=document.createElement("canvas").getContext("2d");
 const projects=document.querySelector("#projects");
+// Pixelated Font Demo (2026-07-13): alpha coverage → solid square modules.
+const heroPixelMask=document.createElement("canvas");
+const heroPixelContext=heroPixelMask.getContext("2d",{willReadFrequently:true});
+function renderPixelWordmark(width,cap,fontSize,positions){
+  const ns="http://www.w3.org/2000/svg";
+  let pixels=heroSvg.querySelector(".hero-pixels");
+  if(!pixels){
+    pixels=document.createElementNS(ns,"path");
+    pixels.setAttribute("class","hero-pixels");
+    pixels.setAttribute("fill","currentColor");
+    heroSvg.append(pixels);
+  }
+  heroText.removeAttribute("visibility");
+  pixels.setAttribute("d","");
+  if(!heroPixelContext)return;
+  // Keep 8px on desktop, with smaller divisors of the 24px baseline at narrow widths.
+  const pixelSize=cap<=24?2:cap<=72?4:8;
+  const threshold=70;
+  const w=Math.ceil(width),h=Math.round(cap);
+  heroPixelMask.width=w;heroPixelMask.height=h;
+  const ctx=heroPixelContext;
+  ctx.font='300 '+fontSize+'px "Displace Serif"';
+  ctx.fontKerning="none";
+  ctx.textBaseline="alphabetic";
+  ctx.fillStyle="#000";
+  heroLetters.forEach((letter,i)=>ctx.fillText(letter,positions[i],cap));
+  const data=ctx.getImageData(0,0,w,h).data;
+  const modules=[];
+  for(let y=0;y<h;y+=pixelSize){
+    for(let x=0;x<w;x+=pixelSize){
+      const xEnd=Math.min(x+pixelSize,w),yEnd=Math.min(y+pixelSize,h);
+      let total=0,count=0;
+      for(let yy=y;yy<yEnd;yy++){
+        for(let xx=x;xx<xEnd;xx++){
+          total+=data[(yy*w+xx)*4+3];count++;
+        }
+      }
+      if(!count||total/count<threshold)continue;
+      const pad=Math.max(.4,pixelSize*.08);
+      const left=x+pad,top=y+pad;
+      const right=Math.min(width,xEnd)-pad,bottom=yEnd-pad;
+      if(right<=left||bottom<=top)continue;
+      modules.push("M"+left+" "+top+"H"+right+"V"+bottom+"H"+left+"Z");
+    }
+  }
+  if(modules.length){
+    pixels.setAttribute("d",modules.join(""));
+    heroText.setAttribute("visibility","hidden");
+  }
+}
 function fitHero(){
   const width=hero.getBoundingClientRect().width;
   if(!heroContext||width<=0)return null;
@@ -340,12 +390,15 @@ function fitHero(){
   heroText.setAttribute("y",ascent);
   heroText.removeAttribute("x");
   let x=metrics[0].actualBoundingBoxLeft;
+  const positions=[];
   heroText.replaceChildren(...heroLetters.map((letter,i)=>{
+    positions.push(x);
     const span=document.createElementNS("http://www.w3.org/2000/svg","tspan");
     span.setAttribute("x",x);span.textContent=letter;
     x+=metrics[i].width+tracking;
     return span;
   }));
+  renderPixelWordmark(width,cap,size,positions);
   return hero.getBoundingClientRect().top-document.body.getBoundingClientRect().top+ascent;
 }
 function alignProjectRows(origin,step,heroBaseline){
