@@ -456,7 +456,11 @@ function alignGrid(){
     const step=24;
     const mainRect=document.querySelector("main").getBoundingClientRect();
     const leftEdge=mainRect.left-document.body.getBoundingClientRect().left;
-    const edges=[leftEdge,leftEdge+mainRect.width];
+    const details=document.querySelector("#projects article:not([hidden]) .project-details");
+    const gap=details?parseFloat(getComputedStyle(details).columnGap)||24:24;
+    const detailsRect=details?.getBoundingClientRect();
+    const center=detailsRect?detailsRect.left-document.body.getBoundingClientRect().left+detailsRect.width/2:leftEdge+mainRect.width/2;
+    const edges=[leftEdge,center-gap/2,center+gap/2,leftEdge+mainRect.width];
     const stops=["transparent 0px"];
     for(const edge of edges){
       stops.push("transparent "+edge+"px","rgba(229,45,38,.3) "+edge+"px","rgba(229,45,38,.3) "+(edge+1)+"px","transparent "+(edge+1)+"px");
