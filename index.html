@@ -156,9 +156,9 @@ main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
 .projects{grid-template-columns:minmax(0,1fr);row-gap:calc(var(--baseline)*4);column-gap:0}
 @media(max-width:700px){main{width:100%}}
 /* Platform identity above each teaser, replacing the visible pill row. */
-.platform-heading{display:flex;align-items:center;gap:12px;height:24px;margin:0 0 24px;padding-left:3px;padding-right:3px;font:400 var(--text-detail)/24px "Nekst Mono",monospace}
-.platform-icon{display:block;width:24px;height:24px;flex:0 0 24px;object-fit:contain;border-radius:6px;overflow:hidden}
-.platform-heading>span{line-height:24px}
+.platform-heading{display:flex;align-items:center;gap:12px;height:36px;margin:0 0 12px;padding-left:3px;padding-right:3px;font:400 var(--text-detail)/24px "Nekst Mono",monospace}
+.platform-icon{display:block;width:36px;height:36px;flex:0 0 36px;object-fit:contain;border-radius:6px;overflow:hidden}
+.platform-heading>span{line-height:24px;position:relative;top:var(--label-optical-offset,0px)}
 .teaser+.metadata[hidden]+.card-text{margin-top:24px}
 </style>
 </head>
@@ -187,7 +187,7 @@ main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
 </div>
 <section class="projects" id="projects" aria-label="Projects">
 <article data-platform="Glyphs" data-type="Plugin" data-access="Trial|Paid">
-<div class="platform-heading"><img class="platform-icon" src="./images/glyphs-icon.png" width="24" height="24" alt=""><span>Glyphs/Plugin</span></div>
+<div class="platform-heading"><img class="platform-icon" src="./images/glyphs-icon.png" width="36" height="36" alt=""><span>Glyphs/Plugin</span></div>
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview">
 <img src="./images/nibb-01.png" alt="Nibb for Glyphs preview" width="1600" height="900">
@@ -205,7 +205,7 @@ main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
 </div>
 </article>
 <article data-platform="Figma" data-type="Plugin" data-access="Free">
-<div class="platform-heading"><img class="platform-icon" src="./images/figma-icon.png" width="24" height="24" alt=""><span>Figma/Plugin</span></div>
+<div class="platform-heading"><img class="platform-icon" src="./images/figma-icon.png" width="36" height="36" alt=""><span>Figma/Plugin</span></div>
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><img src="./images/firmware-display-01.png" alt="Firmware Display Simulator preview in Figma" width="1600" height="900"></div></div>
 </div>
@@ -221,7 +221,7 @@ main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
 </div>
 </article>
 <article data-platform="macOS|Digitone 2" data-type="Application">
-<div class="platform-heading"><img class="platform-icon" src="./images/elektron-icon.png" width="24" height="24" alt=""><span>MacOS/App</span></div>
+<div class="platform-heading"><img class="platform-icon" src="./images/elektron-icon.png" width="36" height="36" alt=""><span>MacOS/App</span></div>
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><svg viewBox="0 60 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="DigiTool placeholder"><text x="320" y="240" text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace">DigiTool</text></svg></div></div>
 </div>
@@ -237,7 +237,7 @@ main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
 </div>
 </article>
 <article data-platform="Glyphs" data-type="Script">
-<div class="platform-heading"><img class="platform-icon" src="./images/glyphs-icon.png" width="24" height="24" alt=""><span>Glyphs/Script</span></div>
+<div class="platform-heading"><img class="platform-icon" src="./images/glyphs-icon.png" width="36" height="36" alt=""><span>Glyphs/Script</span></div>
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><svg viewBox="0 60 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Demo Generation placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="240">Demo</tspan></text></svg></div></div>
 </div>
@@ -253,7 +253,7 @@ main{width:calc((100% - var(--baseline))/2);margin-inline:auto;min-width:0}
 </div>
 </article>
 <article data-platform="Glyphs" data-type="Script">
-<div class="platform-heading"><img class="platform-icon" src="./images/glyphs-icon.png" width="24" height="24" alt=""><span>Glyphs/Script</span></div>
+<div class="platform-heading"><img class="platform-icon" src="./images/glyphs-icon.png" width="36" height="36" alt=""><span>Glyphs/Script</span></div>
 <div class="teaser" aria-label="Project teaser">
 <div class="slides"><div class="preview"><svg viewBox="0 60 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Export Selected Instances placeholder"><text text-anchor="middle" dominant-baseline="central" font-size="54" fill="#111" font-family="Nekst Mono,monospace"><tspan x="320" y="206">Export</tspan><tspan x="320" y="274">Selected</tspan></text></svg></div></div>
 </div>
@@ -470,6 +470,13 @@ function alignGrid(){
     const pillSize=parseFloat(pillStyle.fontSize), pillLine=parseFloat(pillStyle.lineHeight);
     const ctx=document.createElement("canvas").getContext("2d");
     if(ctx){
+      document.querySelectorAll(".platform-heading>span").forEach(label=>{
+        const style=getComputedStyle(label),size=parseFloat(style.fontSize),line=parseFloat(style.lineHeight);
+        ctx.font=style.fontWeight+" "+size+"px "+style.fontFamily;
+        const ink=ctx.measureText(label.textContent);
+        const inkCenter=baselineOffset(size,line)+(ink.actualBoundingBoxDescent-ink.actualBoundingBoxAscent)/2;
+        label.style.setProperty("--label-optical-offset",(line/2-inkCenter)+"px");
+      });
       ctx.font=pillStyle.fontWeight+" "+pillSize+"px "+pillStyle.fontFamily;
       const metrics=ctx.measureText("H");
       const cap=metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent;
