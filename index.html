@@ -162,16 +162,22 @@ header>.brand{justify-self:start;white-space:nowrap}
 .header-wordmark{justify-self:center;white-space:nowrap}
 .header-contact{justify-self:end;text-decoration:none;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
 .header-contact:hover,.header-contact:focus-visible{text-decoration:underline}
-/* Portrait masthead: normal-width serif lettering, full available width. */
-.header-wordmark-large{display:none}
+/* Compact header restored; the mobile masthead is independent of it. */
+.mobile-masthead{display:none}
 @media(max-width:700px) and (orientation:portrait){
-  header{font-size:var(--text-detail);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:24px var(--mobile-wordmark-height,48px);column-gap:12px;row-gap:calc(24px - var(--header-top-padding,7px));height:calc(60px + var(--mobile-wordmark-height,48px));min-height:calc(60px + var(--mobile-wordmark-height,48px))}
-  header>.brand{grid-column:1;grid-row:1}
-  header>.header-contact{grid-column:2;grid-row:1}
-  header>.header-wordmark{grid-column:1/-1;grid-row:2;justify-self:stretch;min-width:0;width:100%;line-height:0}
-  .header-wordmark-small{display:none}
-  .header-wordmark-large{display:block;width:100%;height:var(--mobile-wordmark-height,48px);overflow:visible}
-  .header-wordmark-large text{font:300 1000px "Displace Serif",serif;font-kerning:normal;letter-spacing:normal;fill:currentColor}
+  header{font-size:var(--text-detail);grid-template-columns:max-content minmax(6px,1fr) max-content minmax(6px,1fr) max-content;column-gap:0}
+  header>.brand{grid-column:1}
+  header>.header-wordmark{grid-column:3}
+  header>.header-contact{grid-column:5}
+  .mobile-masthead{display:block;width:100%;margin:0 0 var(--baseline);line-height:0}
+  .mobile-masthead svg{display:block;width:100%;height:auto;overflow:visible}
+  .mobile-masthead text{font-family:"Displace Serif",serif;font-weight:300;font-kerning:normal;letter-spacing:normal;fill:currentColor}
+}
+@media(max-width:350px) and (orientation:portrait){
+  header{grid-template-columns:max-content 1fr max-content;grid-template-rows:24px 24px;row-gap:0;height:60px;min-height:60px}
+  header>.brand{grid-column:1/-1;grid-row:1}
+  header>.header-wordmark{grid-column:1;grid-row:2;justify-self:start}
+  header>.header-contact{grid-column:3;grid-row:2}
 }
 /* Outlined project actions; independent radius token and baseline-sized hit area. */
 :root{--radius-button:6px}
@@ -190,8 +196,9 @@ header{text-transform:uppercase}
 </style>
 </head>
 <body id="top">
-<header><a class="brand" href="#top" role="button" aria-pressed="false" title="Toggle baseline grid">Denis Serebryakov</a><span class="header-wordmark" aria-label="Fleshncode"><span class="header-wordmark-small">Fleshncode</span><svg class="header-wordmark-large" aria-hidden="true" focusable="false" viewBox="0 -700 6000 700"><text x="0" y="0">FLESHNCODE</text></svg></span><a class="header-contact" aria-disabled="true">Contact</a></header>
+<header><a class="brand" href="#top" role="button" aria-pressed="false" title="Toggle baseline grid">Denis Serebryakov</a><span class="header-wordmark">Fleshncode</span><a class="header-contact" aria-disabled="true">Contact</a></header>
 <main>
+<h1 class="mobile-masthead" aria-label="Flesh Ncode"><svg aria-hidden="true" focusable="false" viewBox="0 0 360 192" width="360" height="192"><text font-size="100" x="0" y="72">Flesh</text><text font-size="100" x="0" y="168">Ncode</text></svg></h1>
 <h1 class="hero-wordmark" aria-label="FLESHNCODE" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 1000 100" width="1000" height="100"><text x="0" y="100" font-size="142.857">FLESHNCODE</text></svg></h1>
 <div class="tags" id="tags" aria-label="Filter projects" hidden>
 <div class="filter-group" aria-label="Platform">
@@ -562,17 +569,32 @@ function alignGrid(){
     const detailBaseline=baselineOffset(parseFloat(detailStyles.fontSize),24);
     document.body.style.setProperty("--title-baseline-shift",(step-titleBaseline)+"px");
     document.body.style.setProperty("--detail-baseline-shift",(step-detailBaseline)+"px");
-    const mobileWordmark=document.querySelector(".header-wordmark-large");
-    if(mobileWordmark.getClientRects().length){
-      const width=mobileWordmark.parentElement.getBoundingClientRect().width;
-      const ink=mobileWordmark.querySelector("text").getBBox();
-      if(width>0&&ink.width>0&&ink.height>0){
-        const scale=width/ink.width;
-        const height=Math.max(step,Math.ceil((-ink.y*scale)/step)*step);
-        document.body.style.setProperty("--mobile-wordmark-height",height+"px");
-        // Uniform SVG scaling: no added tracking and no horizontal deformation.
-        // The text baseline at y=0 maps to the bottom of the grid-aligned row.
-        mobileWordmark.setAttribute("viewBox",ink.x+" "+(-height/scale)+" "+ink.width+" "+(height/scale));
+    const masthead=document.querySelector(".mobile-masthead");
+    if(masthead.getClientRects().length&&heroContext){
+      const width=masthead.getBoundingClientRect().width;
+      const lines=[...masthead.querySelectorAll("text")];
+      heroContext.font='300 1000px "Displace Serif"';
+      heroContext.fontKerning="normal";
+      const metrics=lines.map(line=>heroContext.measureText(line.textContent));
+      const maxWidth=Math.max(...metrics.map(m=>m.actualBoundingBoxLeft+m.actualBoundingBoxRight));
+      if(width>0&&maxWidth>0){
+        const scale=width/maxWidth;
+        const ascent=Math.max(...metrics.map(m=>m.actualBoundingBoxAscent))*scale;
+        const descent=Math.max(0,...metrics.map(m=>m.actualBoundingBoxDescent))*scale;
+        const top=masthead.getBoundingClientRect().top-document.body.getBoundingClientRect().top;
+        const firstBaseline=Math.ceil((top+ascent)/step)*step-top;
+        const leading=Math.max(step,Math.ceil((ascent+descent)/step)*step);
+        const height=Math.ceil((top+firstBaseline+leading+descent)/step)*step-top;
+        const svg=masthead.querySelector("svg");
+        svg.setAttribute("viewBox","0 0 "+width+" "+height);
+        svg.setAttribute("width",width);
+        svg.setAttribute("height",height);
+        lines.forEach((line,i)=>{
+          const m=metrics[i];
+          line.setAttribute("font-size",1000*scale);
+          line.setAttribute("x",(width-(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)*scale)/2+m.actualBoundingBoxLeft*scale);
+          line.setAttribute("y",firstBaseline+i*leading);
+        });
       }
     }
     const heroBaseline=null; // Compact header replaces the large masthead.
@@ -620,7 +642,7 @@ window.addEventListener("resize",alignGrid);
 window.addEventListener("hashchange",alignGrid);
 filters.forEach(button=>button.addEventListener("click",alignGrid));
 document.fonts.ready.then(alignGrid);
-document.fonts.load('300 1000px "Displace Serif"', 'FLESHNCODE').then(alignGrid).catch(()=>{});
+document.fonts.load('300 1000px "Displace Serif"', 'Flesh Ncode').then(alignGrid).catch(()=>{});
 alignGrid();
 </script>
 </body>
